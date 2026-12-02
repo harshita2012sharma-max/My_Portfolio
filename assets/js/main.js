@@ -20,7 +20,7 @@
     deck.innerHTML = window.FEATURED_PROJECTS.map((p, i) => `
       <article class="project-card" style="--i:${i}" ${p.repo ? 'data-cursor="view"' : ""}>
         <div class="project-card__visual">
-          ${p.img ? `<img class="project-card__img" src="${esc(p.img)}" alt="${esc(p.title)} preview" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
+          ${p.img ? `<img class="project-card__img" src="${esc(p.img)}" alt="${esc(p.title)} preview" loading="eager" decoding="async" onerror="this.remove()">` : ""}
           ${(window.PROJECT_ART || {})[p.art] || ""}
           <span class="project-card__tag">${esc(p.tag)}</span>
           <span class="project-card__num">${String(i + 1).padStart(2, "0")}</span>
@@ -44,7 +44,7 @@
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     flowsEl.innerHTML = window.AUTOMATIONS.map((a) => `
       <article class="flow" ${a.repo ? 'data-cursor="view"' : ""}>
-        ${a.img ? `<figure class="flow__media"><img src="${esc(a.img)}" alt="${esc(a.title)} preview" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></figure>` : ""}
+        ${a.img ? `<figure class="flow__media"><img src="${esc(a.img)}" alt="${esc(a.title)} preview" loading="eager" decoding="async" onerror="this.parentNode.remove()"></figure>` : ""}
         <div class="flow__top"><span class="flow__tag">${esc(a.tag)}</span><span class="flow__status"><i></i>running</span></div>
         <h3>${esc(a.title)}</h3>
         <p>${esc(a.summary)}</p>
@@ -64,7 +64,7 @@
       <article class="site" ${c.url ? 'data-cursor="view"' : ""}>
         <div class="site__frame">
           <div class="site__bar"><i></i><i></i><i></i><span>${esc(host(c))}</span></div>
-          <div class="site__shot"><img src="${esc(c.img)}" alt="${esc(c.title)} home page" loading="lazy" decoding="async"></div>
+          <div class="site__shot"><img src="${esc(c.img)}" alt="${esc(c.title)} home page" loading="eager" decoding="async"></div>
         </div>
         <div class="site__body">
           <div class="site__top"><span class="flow__tag">${esc(c.tag)}</span><span class="site__status${c.url ? " is-live" : ""}"><i></i>${esc(c.status)}</span></div>
@@ -174,14 +174,17 @@
   function startWave(cv) {
     if (!cv || lite) return () => {};
     const ctx = cv.getContext("2d", { alpha: true });
-    const SCALE = .5;                                   // draw at half res, CSS stretches it (soft glow for free)
+    const SCALE = .42;                                   // draw at half res, CSS stretches it (soft glow for free)
     let w, h, on = true, t = 0, last = performance.now();
     const size = () => { w = cv.clientWidth * SCALE; h = cv.clientHeight * SCALE; cv.width = w; cv.height = h; };
     size(); addEventListener("resize", size);
     const BUCKETS = 5, colors = ["#EC6B0F", "#FFB070"];
+    let odd = false;
     const frame = (now) => {
       if (!on) return;
-      t += Math.min(50, now - last) / 1000; last = now;
+      odd = !odd;
+      if (odd) { requestAnimationFrame(frame); return; }   // draw every other frame
+      t += Math.min(80, now - last) / 1000; last = now;
       ctx.clearRect(0, 0, w, h);
       const paths = Array.from({ length: 2 * BUCKETS }, () => new Path2D());
       const rows = 20, cols = Math.max(40, Math.round(w / 7));
@@ -295,7 +298,7 @@
     pre && pre.remove();
     body.classList.remove("is-loading");
     lenis && lenis.start();
-    ScrollTrigger.refresh();
+    if (!pre || !pre.dataset.refreshed) ScrollTrigger.refresh();
     intro.play();
   };
   if (reduced) {
@@ -320,12 +323,15 @@
       .from(".ld-l--core, .ld-l--ring", { scale: .4, opacity: 0, duration: 1.1 }, .2)
       .from(".ld-mono", { opacity: 0, scale: .7, duration: 1.2 }, .35)
       .from(".ld-node", { scale: 0, opacity: 0, duration: .9, stagger: .1, ease: "back.out(1.8)" }, .3)
-      .from(".ld-name", { opacity: 0, letterSpacing: "1em", duration: 1.6 }, .4)
+      .from(".ld-name", { opacity: 0, y: 14, scale: .96, duration: 1.2 }, .4)
       .from(".ld-role, .ld-status, .ld-steps", { opacity: 0, y: 16, duration: .9, stagger: .1 }, .6);
+    let drawn = -1;
     const render = () => {
         const v = c.v;
+        if (Math.abs(v - drawn) < .35 && v < 100) return;
+        drawn = v;
         counterEl.textContent = Math.round(v);
-        progs.forEach((p) => (p.style.strokeDasharray = `${v} 100`));
+        progs.forEach((p) => (p.style.strokeDasharray = `${v.toFixed(1)} 100`));
         barFill.style.transform = `scaleX(${v / 100})`;
         const s = Math.min(3, Math.floor(v / 25.01));
         if (s !== stage) {
@@ -344,13 +350,16 @@
       .add(() => { loadTl.pause(); allReady.then(() => loadTl.resume()); })
       .to(c, { v: 100, duration: .6, ease: "power1.inOut", onUpdate: render });
     const fontsReady = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 2500))]);
-    let exiting = false;
+    let exiting = false, refreshed = false;
     Promise.all([fontsReady, new Promise((r) => loadTl.eventCallback("onComplete", r))]).then(() => {
       if (started) return;
       exiting = true;
       statusEl.textContent = "Ready";
+      body.classList.remove("is-loading");
+      ScrollTrigger.refresh();
+      refreshed = true; if (pre) { pre.dataset.refreshed = "1"; pre.classList.add("is-exit"); }
       stepEls.forEach((el) => el.classList.add("is-done"));
-      gsap.timeline({ onComplete: () => { stopWave(); start(); } })
+      gsap.timeline({ delay: .05, onComplete: () => { stopWave(); start(); } })
         .to(".ld-svg, .ld-node", { rotate: 25, scale: 1.15, opacity: 0, duration: .8, ease: "power3.in", transformOrigin: "50% 50%" }, .25)
         .to(".ld-mono", { scale: 2.2, opacity: 0, duration: .8, ease: "power3.in" }, .25)
         .to(".ld-name, .ld-role, .ld-status, .ld-steps", { y: -24, opacity: 0, duration: .5, stagger: .05, ease: "power2.in" }, .2)

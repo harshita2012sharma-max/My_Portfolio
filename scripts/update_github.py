@@ -95,12 +95,12 @@ if __name__ == "__main__":
     (ROOT / "data" / "contributions.json").write_text(json.dumps(c, separators=(",", ":")), encoding="utf-8")
     print(f"contributions: {c['total']} in {c['year']}, {c['active_days']} active days, "
           f"streak {c['current_streak']} (best {c['longest_streak']})")
-    r = repos()
-    (ROOT / "data" / "github-cache.json").write_text(json.dumps(r, indent=1), encoding="utf-8")
-    print(f"repos: {len(r)} public ({sum(1 for x in r if not x['fork'])} own)")
     try:
+        r = repos()
+        (ROOT / "data" / "github-cache.json").write_text(json.dumps(r, indent=1), encoding="utf-8")
+        print(f"repos: {len(r)} public ({sum(1 for x in r if not x['fork'])} own)")
         l = languages(r)
         (ROOT / "data" / "languages.json").write_text(json.dumps(l, indent=1), encoding="utf-8")
         print("languages:", ", ".join(f"{x['lang']} {x['repos']}" for x in l["languages"]))
     except Exception as e:  # GitHub allows 60 unauthenticated API calls per hour
-        print("languages: kept previous file (", e, ")")
+        print("repos/languages: kept previous files (", e, ")")

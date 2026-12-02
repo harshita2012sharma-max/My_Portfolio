@@ -809,3 +809,14 @@ body::after {
 
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .form-note .link-arrow { display: inline-flex; margin-left: 6px; }
+
+/* ===== Loader: composited-only loops ===== */
+.ld-streaks path, .ld-streaks path.thin { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+.ld-streaks { opacity: 0; animation: streakIn 1.4s .2s var(--ease-out) forwards, streakPulse 4s 1.8s ease-in-out infinite; will-change: opacity; }
+@keyframes streakIn { to { opacity: 1; } }
+.ld-ring ellipse { animation: none; }
+.ld-l--ring { animation: ringPulse 2.2s ease-in-out infinite; will-change: opacity; }
+@keyframes ringPulse { 50% { opacity: .55; } }
+.is-exit .ld-l--ring, .is-exit .ld-streaks { animation: none; }
+.ld-motes i { box-shadow: none; }
+.ld-wave { will-change: auto; }

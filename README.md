@@ -2,7 +2,7 @@
 
 Personal portfolio of Harshita Sharma, AI/ML Engineer (LLM apps, RAG, AI automation).
 
-**Live:** https://harshita2012sharma-max.github.io
+**Live:** https://harshita-sharma-ai.vercel.app
 
 ## Stack
 Plain HTML + CSS + vanilla JS, no build step. Animations with GSAP + ScrollTrigger, smooth scroll with Lenis.
@@ -34,4 +34,4 @@ python -m http.server 5500
 Then open http://localhost:5500
 
 ## Deploy
-Push to the `harshita2012sharma-max.github.io` repository, branch `main`. GitHub Pages serves it over HTTPS automatically.
+Push to `main` on `harshita2012sharma-max/My_Portfolio`; Vercel deploys it automatically. Run `python scripts/update_github.py` first to refresh the contribution and language snapshot.
