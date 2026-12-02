@@ -156,7 +156,9 @@
     if (marks.length > 1 && marks[1][0] - marks[0][0] < 3) marks.shift();   // no squeezed first label
     monthsEl.innerHTML = marks.map(([w, t]) => `<span style="--w:${w}">${t}</span>`).join("");
     const set = (k, v) => { const el = document.querySelector(`[data-contrib-stats] [data-k="${k}"]`); if (el) el.textContent = v; };
-    set("total", c.total);
+    set("total", c.total.toLocaleString("en-US"));
+    const yl = document.querySelector('[data-contrib-stats] [data-k="total"] + span');
+    if (yl && c.year) yl.textContent = `contributions in ${c.year}`;
     set("active_days", c.active_days);
     set("best", c.best_day ? c.best_day.c : 0);
     set("longest_streak", `${c.longest_streak}d`);

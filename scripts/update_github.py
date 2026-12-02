@@ -23,8 +23,13 @@ def get(url, accept=None):
         return r.read().decode("utf-8")
 
 
-def contributions():
-    html = get(f"https://github.com/users/{USER}/contributions")
+def contributions(year=None):
+    """Calendar year like GitHub's profile (default: this year).
+    Private-repo work only appears if 'Private contributions' is switched on in the profile's
+    Contribution settings; otherwise GitHub shows public activity only."""
+    year = year or date.today().year
+    html = get(f"https://github.com/users/{USER}/contributions?from={year}-01-01&to={year}-12-31")
+    shown = re.search(r'js-contribution-activity-description[^>]*>\s*([\d,]+)\s+contribution', html)
     cells = dict(re.findall(r'data-date="(\d{4}-\d{2}-\d{2})"[^>]*id="(contribution-day-component-[\d-]+)"', html))
     levels = dict(re.findall(r'data-date="(\d{4}-\d{2}-\d{2})"[^>]*data-level="(\d)"', html))
     tips = dict(re.findall(r'for="(contribution-day-component-[\d-]+)"[^>]*>([^<]*)<', html))
@@ -32,8 +37,10 @@ def contributions():
     for d in sorted(cells):
         tip = tips.get(cells[d], "")
         m = re.match(r"(\d+) contribution", tip)
+        if not d.startswith(str(year)):
+            continue
         days.append({"d": d, "c": int(m.group(1)) if m else 0, "l": int(levels.get(d, 0))})
-    total = sum(x["c"] for x in days)
+    total = int(shown.group(1).replace(",", "")) if shown else sum(x["c"] for x in days)
     # streaks
     longest = cur = 0
     for x in days:
@@ -49,6 +56,7 @@ def contributions():
     active = sum(1 for x in days if x["c"])
     return {
         "user": USER,
+        "year": year,
         "updated": date.today().isoformat(),
         "total": total,
         "active_days": active,
@@ -85,11 +93,14 @@ def languages(repo_list):
 if __name__ == "__main__":
     c = contributions()
     (ROOT / "data" / "contributions.json").write_text(json.dumps(c, separators=(",", ":")), encoding="utf-8")
-    print(f"contributions: {c['total']} in last year, {c['active_days']} active days, "
+    print(f"contributions: {c['total']} in {c['year']}, {c['active_days']} active days, "
           f"streak {c['current_streak']} (best {c['longest_streak']})")
     r = repos()
     (ROOT / "data" / "github-cache.json").write_text(json.dumps(r, indent=1), encoding="utf-8")
     print(f"repos: {len(r)} public ({sum(1 for x in r if not x['fork'])} own)")
-    l = languages(r)
-    (ROOT / "data" / "languages.json").write_text(json.dumps(l, indent=1), encoding="utf-8")
-    print("languages:", ", ".join(f"{x['lang']} {x['repos']}" for x in l["languages"]))
+    try:
+        l = languages(r)
+        (ROOT / "data" / "languages.json").write_text(json.dumps(l, indent=1), encoding="utf-8")
+        print("languages:", ", ".join(f"{x['lang']} {x['repos']}" for x in l["languages"]))
+    except Exception as e:  # GitHub allows 60 unauthenticated API calls per hour
+        print("languages: kept previous file (", e, ")")
