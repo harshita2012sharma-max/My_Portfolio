@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;1,600;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=28" />
+  <link rel="stylesheet" href="assets/css/style.css?v=30" />
 
   <script type="application/ld+json">
   {
@@ -109,10 +109,32 @@
       <a href="#contact">Contact</a>
     </nav>
     <a href="#contact" class="btn btn--primary btn--sm nav__cta magnetic">Let's Talk <i class="arrow"></i></a>
-    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <span class="nav__here mono" data-nav-here aria-hidden="true"><i></i>home</span>
+    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </header>
-  <div class="mobile-menu" aria-hidden="true">
-    <a href="#home">Home</a><a href="#stack">Stack</a><a href="#work">Work</a><a href="#automation">Automation</a><a href="#clients">Clients</a><a href="#journey">Journey</a><a href="#resume">Resume</a><a href="#contact">Contact</a>
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mm__scrim" data-mm-close></div>
+    <div class="mm__panel" role="dialog" aria-label="Site menu">
+      <p class="mm__kicker mono">// navigate</p>
+      <nav class="mm__links" aria-label="Mobile">
+        <a href="#home" style="--i:0"><span class="mono">01</span><b>Home</b><i class="arrow"></i></a>
+        <a href="#stack" style="--i:1"><span class="mono">02</span><b>Stack</b><i class="arrow"></i></a>
+        <a href="#work" style="--i:2"><span class="mono">03</span><b>Work</b><i class="arrow"></i></a>
+        <a href="#automation" style="--i:3"><span class="mono">04</span><b>Automation</b><i class="arrow"></i></a>
+        <a href="#clients" style="--i:4"><span class="mono">05</span><b>Clients</b><i class="arrow"></i></a>
+        <a href="#journey" style="--i:5"><span class="mono">06</span><b>Journey</b><i class="arrow"></i></a>
+        <a href="#resume" style="--i:6"><span class="mono">07</span><b>Resume</b><i class="arrow"></i></a>
+        <a href="#contact" style="--i:7"><span class="mono">08</span><b>Contact</b><i class="arrow"></i></a>
+      </nav>
+      <div class="mm__foot">
+        <a href="#contact" class="btn btn--primary btn--sm">Let's Talk <i class="arrow"></i></a>
+        <div class="mm__social">
+          <a href="https://github.com/harshita2012sharma-max" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+          <a href="https://www.linkedin.com/in/harshitasharma20" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=harshita2012sharma@gmail.com" data-gmail target="_blank" rel="noopener" aria-label="Email">Email</a>
+        </div>
+      </div>
+    </div>
   </div>
 
   <main id="main">
@@ -474,8 +496,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="assets/js/projects-data.js?v=28" defer></script>
-  <script src="assets/js/github.js?v=28" defer></script>
-  <script src="assets/js/main.js?v=28" defer></script>
+  <script src="assets/js/projects-data.js?v=30" defer></script>
+  <script src="assets/js/github.js?v=30" defer></script>
+  <script src="assets/js/main.js?v=30" defer></script>
 </body>
 </html>

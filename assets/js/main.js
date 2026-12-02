@@ -165,14 +165,16 @@
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     menu.classList.toggle("is-open", open);
     menu.setAttribute("aria-hidden", !open);
+    document.documentElement.classList.toggle("menu-open", open);
   };
+  $$("[data-mm-close]", menu).forEach((el) => el.addEventListener("click", () => setMenu(false)));
   toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
   $$("a", menu).forEach((a) => a.addEventListener("click", () => setMenu(false)));
   document.addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
 
   /* ---------- Loader wave: flowing field of particles ---------- */
   function startWave(cv) {
-    if (!cv || lite) return () => {};
+    if (!cv || lite || touchFx) return () => {};
     const ctx = cv.getContext("2d", { alpha: true });
     const SCALE = .42;                                   // draw at half res, CSS stretches it (soft glow for free)
     let w, h, on = true, t = 0, last = performance.now();
@@ -248,7 +250,7 @@
 
   /* ---------- Smooth scroll (Lenis) ---------- */
   let lenis = null;
-  if (!reduced && window.Lenis) {
+  if (!reduced && window.Lenis && !touchFx) {
     lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.95, touchMultiplier: 1.4 });
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
@@ -314,7 +316,8 @@
     const heroImg = $(".stage__photo img");
     const imgReady = new Promise((r) => { if (!heroImg || heroImg.complete) return r(); heroImg.addEventListener("load", r, { once: true }); heroImg.addEventListener("error", r, { once: true }); });
     const pageReady = new Promise((r) => (document.readyState === "complete" ? r() : addEventListener("load", r, { once: true })));
-    const allReady = Promise.race([Promise.all([imgReady, pageReady]), new Promise((r) => setTimeout(r, 6000))]);
+    const fontsOk = document.fonts ? document.fonts.ready : Promise.resolve();
+    const allReady = Promise.race([Promise.all([imgReady, fontsOk]), new Promise((r) => setTimeout(r, touchFx ? 2500 : 4000))]);
     let stage = -1;
     // entrance of the dial pieces
     gsap.timeline({ defaults: { ease: "expo.out" } })
@@ -346,7 +349,7 @@
     };
     // 0 → 88 on a smooth curve, then the last stretch only once the photo and page are really ready
     const loadTl = gsap.timeline({ delay: .3 });
-    loadTl.to(c, { v: 88, duration: 2.1, ease: "power2.out", onUpdate: render })
+    loadTl.to(c, { v: 88, duration: touchFx ? 1.4 : 2.1, ease: "power2.out", onUpdate: render })
       .add(() => { loadTl.pause(); allReady.then(() => loadTl.resume()); })
       .to(c, { v: 100, duration: .6, ease: "power1.inOut", onUpdate: render });
     const fontsReady = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 2500))]);
@@ -362,7 +365,7 @@
       gsap.timeline({ delay: .05, onComplete: () => { stopWave(); start(); } })
         .to(".ld-svg, .ld-node", { rotate: 25, scale: 1.15, opacity: 0, duration: .8, ease: "power3.in", transformOrigin: "50% 50%" }, .25)
         .to(".ld-mono", { scale: 2.2, opacity: 0, duration: .8, ease: "power3.in" }, .25)
-        .to(".ld-name, .ld-role, .ld-status, .ld-steps", { y: -24, opacity: 0, duration: .5, stagger: .05, ease: "power2.in" }, .2)
+        .to(".ld-name, .ld-role, .ld-status, .ld-steps, .ld-bar", { y: -24, opacity: 0, duration: .5, stagger: .05, ease: "power2.in" }, .2)
         .to(".ld-wave, .ld-glow", { opacity: 0, duration: .7 }, .3)
         .set(".preloader", { background: "transparent" })
         .to(".preloader__panel--a", { yPercent: -100, duration: 1, ease: "expo.inOut" }, "-=.15")
@@ -614,6 +617,9 @@
         if (!self.isActive) return;
         const id = "#" + (navMap[sec.id] || sec.id);
         navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === id));
+        $$(".mm__links a").forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === id));
+        const here = $("[data-nav-here]");
+        if (here) here.lastChild.textContent = id.slice(1);
       }
     });
   });
