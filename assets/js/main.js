@@ -18,7 +18,7 @@
   if (deck && window.FEATURED_PROJECTS) {
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     deck.innerHTML = window.FEATURED_PROJECTS.map((p, i) => `
-      <article class="project-card" style="--i:${i}" ${p.repo ? 'data-cursor="view"' : ""}>
+      <article class="project-card" style="--i:${i}" data-cursor="view">
         <div class="project-card__visual">
           ${p.img ? `<img class="project-card__img" src="${esc(p.img)}" alt="${esc(p.title)} preview" loading="eager" decoding="async" onerror="this.remove()">` : ""}
           ${(window.PROJECT_ART || {})[p.art] || ""}
@@ -320,9 +320,17 @@
 
   const pre = $(".preloader");
   let started = false;
+  // GitHub widgets render only now (github.js waits for this), page becomes paintable
+  const prepPage = () => {
+    if (!window.__loaderPrep) { window.__loaderPrep = true; document.dispatchEvent(new Event("loader:prep")); }
+    return Promise.race([window.__ghDone || Promise.resolve(), new Promise((r) => setTimeout(r, 700))]);
+  };
+  const revealPage = () => document.documentElement.classList.remove("ld-hold");
   const start = () => {
     if (started) return; started = true;
-    pre && pre.remove();
+    prepPage(); revealPage();
+    // hide now, tear the loader's layers down later when nothing is animating
+    if (pre) { pre.style.visibility = "hidden"; pre.style.pointerEvents = "none"; setTimeout(() => idle(() => pre.remove(), { timeout: 3000 }), 1800); }
     body.classList.remove("is-loading");
     lenis && lenis.start();
     if (!pre || !pre.dataset.refreshed) flushRefresh();
@@ -333,7 +341,7 @@
     intro.progress() >= 1 ? release() : intro.eventCallback("onComplete", release);
   };
   if (reduced) {
-    pre.remove(); body.classList.remove("is-loading"); intro.progress(1); loaderBusy = false; queueRefresh();
+    prepPage(); revealPage(); pre.remove(); body.classList.remove("is-loading"); intro.progress(1); loaderBusy = false; queueRefresh();
     $(".stage__about").style.cssText = "visibility:visible;opacity:1";
     showAllStatic();
   } else {
@@ -349,14 +357,14 @@
     const allReady = Promise.race([Promise.all([imgReady, fontsOk]), new Promise((r) => setTimeout(r, touchFx ? 2500 : 4000))]);
     let stage = -1;
     // entrance of the dial pieces
-    gsap.timeline({ defaults: { ease: "expo.out" } })
-      .from(".ld-l--base", { scale: .7, opacity: 0, duration: 1.4 }, 0)
-      .from(".ld-l--ticks", { opacity: 0, scale: .85, duration: 1.2 }, .1)
-      .from(".ld-l--core, .ld-l--ring", { scale: .4, opacity: 0, duration: 1.1 }, .2)
-      .from(".ld-mono", { opacity: 0, scale: .7, duration: 1.2 }, .35)
-      .from(".ld-node", { scale: 0, opacity: 0, duration: .9, stagger: .1, ease: "back.out(1.8)" }, .3)
-      .from(".ld-name", { opacity: 0, y: 14, scale: .96, duration: 1.2 }, .4)
-      .from(".ld-role, .ld-status, .ld-steps", { opacity: 0, y: 16, duration: .9, stagger: .1 }, .6);
+    // start moving only once the page has finished its heavy setup (scripts, layout, load event)
+    const settled = Promise.race([
+      new Promise((r) => (document.readyState === "complete" ? r() : addEventListener("load", r, { once: true })))
+        .then(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))),
+      new Promise((r) => setTimeout(r, 1200)),
+    ]);
+    // dial entrance runs as CSS animations (compositor thread): smooth even while the page boots
+
     let drawn = -1;
     const render = () => {
         const v = c.v;
@@ -377,9 +385,17 @@
         if (v >= 99.5) stepEls[3].classList.add("is-done");
     };
     // 0 → 88 on a smooth curve, then the last stretch only once the photo and page are really ready
-    const loadTl = gsap.timeline({ delay: .3 });
+    const loadTl = gsap.timeline({ paused: true, delay: .15 });
+    settled.then(() => loadTl.play());
     loadTl.to(c, { v: 88, duration: touchFx ? 1.4 : 2.1, ease: "power2.out", onUpdate: render })
-      .add(() => { loadTl.pause(); allReady.then(() => { flushRefresh(); if (pre) pre.dataset.refreshed = "1"; requestAnimationFrame(() => loadTl.resume()); }); })
+      .add(() => {
+        loadTl.pause();
+        allReady.then(prepPage).then(() => {
+          revealPage();                       // first paint of the page happens here, while the dial is still
+          flushRefresh(); if (pre) pre.dataset.refreshed = "1";
+          requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => loadTl.resume(), 60)));
+        });
+      })
       .to(c, { v: 100, duration: .6, ease: "power1.inOut", onUpdate: render });
     const fontsReady = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 2500))]);
     let exiting = false, refreshed = false;

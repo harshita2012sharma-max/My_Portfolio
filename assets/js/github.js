@@ -23,6 +23,11 @@
   const langsEl = document.querySelector("[data-langs]");
   if (!grid) return;
 
+  // render only once the loader says so (keeps the loader's first seconds free of DOM work)
+  const prep = new Promise((r) => (window.__loaderPrep ? r() : document.addEventListener("loader:prep", r, { once: true })));
+  let doneRepos, doneContrib;
+  window.__ghDone = Promise.all([new Promise((r) => (doneRepos = r)), new Promise((r) => (doneContrib = r))]);
+
   let repos = [];
   let state = { lang: "all", q: "", shown: PAGE };
 
@@ -129,11 +134,12 @@
   /* ---------- Contribution calendar (snapshot from scripts/update_github.py) ---------- */
   (async function contributions() {
     const gridEl = document.querySelector("[data-contrib-grid]");
-    if (!gridEl) return;
+    if (!gridEl) return doneContrib();
     let c;
-    try { c = await (await fetch("data/contributions.json", { cache: "no-cache" })).json(); } catch (_) { return; }
+    try { c = await (await fetch("data/contributions.json", { cache: "no-cache" })).json(); } catch (_) { return doneContrib(); }
     const days = c.days || [];
-    if (!days.length) return;
+    if (!days.length) return doneContrib();
+    await prep;
     const fmt = (iso, o) => new Date(iso + "T00:00:00").toLocaleDateString("en-GB", o);
     // pad so the first column starts on Sunday, like GitHub
     const lead = new Date(days[0].d + "T00:00:00").getDay();
@@ -169,6 +175,7 @@
     scroller.scrollLeft = scroller.scrollWidth;                      // newest weeks visible on small screens
     new IntersectionObserver((es, io) => es.forEach((e) => { if (e.isIntersecting) { gridEl.classList.add("is-in"); io.disconnect(); } }), { threshold: .3 }).observe(gridEl);
     document.dispatchEvent(new CustomEvent("repos:rendered"));
+    doneContrib();
   })();
 
   let t;
@@ -178,14 +185,17 @@
   });
   moreBtn.addEventListener("click", () => { state.shown += PAGE; render(); });
 
-  load().then((data) => {
+  load().then(async (data) => {
+    await prep;
     repos = (Array.isArray(data) ? data : []).filter((r) => !r.fork && r.name !== `${USER}.github.io`);
     document.querySelectorAll("[data-repo-count]").forEach((el) => (el.textContent = repos.length));
     const live = document.querySelector('[data-live="repos"]');
     if (live) live.dataset.counter = repos.length;
     buildFilters();
     render();
+    doneRepos();
   }).catch(() => {
+    doneRepos();
     grid.innerHTML = `<p class="repos__empty">Couldn't load repositories. <a class="link-arrow" href="https://github.com/${USER}?tab=repositories" target="_blank" rel="noopener">View on GitHub</a></p>`;
   });
 })();
