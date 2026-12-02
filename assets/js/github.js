@@ -121,7 +121,7 @@
       bars(langs.filter(([l]) => l !== "Other"), repos.length);
       fetch("data/languages.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => {
         const rows = (d.languages || []).slice(0, 8).map((x) => [x.lang, x.repos]);
-        if (rows.length) bars(rows, d.repos || repos.length);
+        if (rows.length) { bars(rows, d.repos || repos.length); document.dispatchEvent(new CustomEvent("repos:rendered")); }
       }).catch(() => {});
     }
   }
@@ -168,6 +168,7 @@
     const scroller = gridEl.parentElement;
     scroller.scrollLeft = scroller.scrollWidth;                      // newest weeks visible on small screens
     new IntersectionObserver((es, io) => es.forEach((e) => { if (e.isIntersecting) { gridEl.classList.add("is-in"); io.disconnect(); } }), { threshold: .3 }).observe(gridEl);
+    document.dispatchEvent(new CustomEvent("repos:rendered"));
   })();
 
   let t;

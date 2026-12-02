@@ -871,3 +871,27 @@ html.menu-open, html.menu-open body { overflow: hidden; }
   .stage__photo { margin-top: 2px; }
   .stage__ghost { -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
 }
+
+/* the scrollbar slot never appears/disappears, so hiding the loader does not shift layout */
+html { scrollbar-gutter: stable; }
+
+/* Stack layers: content always laid out (no height animation = no page reflow while scrolling).
+   The active layer lights up; the others stay readable but dimmed. */
+.layer__body { grid-template-rows: 1fr; opacity: .28; transform: translateY(6px); transition: opacity .5s ease, transform .6s var(--ease-out); }
+.layer.is-lit .layer__body { opacity: .5; transform: none; }
+.layer.is-active .layer__body { grid-template-rows: 1fr; opacity: 1; transform: none; }
+
+/* ===== Smoothness pass ===== */
+/* cursor ring drawn at full bubble size and scaled down: crisp + compositor-only morphs */
+.cursor-ring::before { inset: -22px; border-width: 2px; transform: scale(.5); will-change: transform; }
+.cursor-ring.is-hover::before { transform: scale(.75); }
+.cursor-ring.is-view::before { transform: scale(1); }
+.cursor-ring.is-text::before { transform: scale(.15); }
+.cursor-ring__label { will-change: transform, opacity; }
+/* status dots pulse with transform/opacity instead of repainting box-shadow every frame */
+.flow__status i, .site__status.is-live i, .dot-live { position: relative; animation: none; box-shadow: none; }
+.flow__status i::after, .site__status.is-live i::after, .dot-live::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(61, 220, 132, .55); animation: dotPing 2s ease-out infinite; will-change: transform, opacity; }
+@keyframes dotPing { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(3.2); opacity: 0; } }
+/* hover zooms already on their own layer, no repaint when they start */
+.flow__media img, .project-card__img { will-change: transform; }
+.preloader__panel { backface-visibility: hidden; }

@@ -252,7 +252,18 @@
   gsap.registerPlugin(ScrollTrigger);
   const isDesktop = () => window.matchMedia("(min-width: 961px)").matches;
 
-  ScrollTrigger.config({ ignoreMobileResize: true });
+  ScrollTrigger.config({ ignoreMobileResize: true, autoRefreshEvents: "visibilitychange,resize" });
+  // Layout measurements are batched: during the loader they wait for its paused 88% moment,
+  // afterwards they run once, when the browser is idle.
+  let refreshWanted = false, refreshTimer = 0, loaderBusy = true;
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 120));
+  const queueRefresh = () => {
+    refreshWanted = true;
+    if (loaderBusy) return;
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(() => idle(() => { if (refreshWanted) { refreshWanted = false; ScrollTrigger.refresh(); } }, { timeout: 600 }), 150);
+  };
+  const flushRefresh = () => { refreshWanted = false; ScrollTrigger.refresh(); };
 
   /* ---------- Smooth scroll (Lenis) ---------- */
   let lenis = null;
@@ -270,8 +281,16 @@
       const y = st ? st.start + (st.end - st.start) * 0.85 : 0;
       return lenis ? lenis.scrollTo(y, { duration: 1.6 }) : window.scrollTo({ top: y, behavior: "smooth" });
     }
-    if (lenis) lenis.scrollTo(target, { offset: id === "#home" ? 0 : -20, duration: 1.6 });
-    else target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    const off = id === "#home" ? 0 : (lenis ? -20 : -84);
+    const box = target.parentElement && target.parentElement.classList.contains("pin-spacer") ? target.parentElement : target;
+    const y = id === "#home" ? 0 : Math.max(0, box.getBoundingClientRect().top + scrollY + off);
+    const now = lenis ? lenis.scroll : scrollY, near = innerHeight * 1.1;
+    if (Math.abs(y - now) > near * 2.2) {
+      const jump = y + (now > y ? near : -near);
+      if (lenis) lenis.scrollTo(jump, { immediate: true, force: true }); else window.scrollTo(0, jump);
+    }
+    if (lenis) requestAnimationFrame(() => lenis.scrollTo(y, { duration: 1.1, easing: (t) => 1 - Math.pow(1 - t, 3), force: true }));
+    else requestAnimationFrame(() => window.scrollTo({ top: y, behavior: reduced ? "auto" : "smooth" }));
   };
   $$('a[href^="#"]').forEach((a) => {
     a.addEventListener("click", (e) => {
@@ -306,11 +325,15 @@
     pre && pre.remove();
     body.classList.remove("is-loading");
     lenis && lenis.start();
-    if (!pre || !pre.dataset.refreshed) ScrollTrigger.refresh();
+    if (!pre || !pre.dataset.refreshed) flushRefresh();
     intro.play();
+    // late layout changes (GitHub data, images): one idle refresh, never while the intro is moving
+    loaderBusy = true;
+    const release = () => { loaderBusy = false; if (refreshWanted) queueRefresh(); };
+    intro.progress() >= 1 ? release() : intro.eventCallback("onComplete", release);
   };
   if (reduced) {
-    pre.remove(); body.classList.remove("is-loading"); intro.progress(1);
+    pre.remove(); body.classList.remove("is-loading"); intro.progress(1); loaderBusy = false; queueRefresh();
     $(".stage__about").style.cssText = "visibility:visible;opacity:1";
     showAllStatic();
   } else {
@@ -356,7 +379,7 @@
     // 0 → 88 on a smooth curve, then the last stretch only once the photo and page are really ready
     const loadTl = gsap.timeline({ delay: .3 });
     loadTl.to(c, { v: 88, duration: touchFx ? 1.4 : 2.1, ease: "power2.out", onUpdate: render })
-      .add(() => { loadTl.pause(); allReady.then(() => loadTl.resume()); })
+      .add(() => { loadTl.pause(); allReady.then(() => { flushRefresh(); if (pre) pre.dataset.refreshed = "1"; requestAnimationFrame(() => loadTl.resume()); }); })
       .to(c, { v: 100, duration: .6, ease: "power1.inOut", onUpdate: render });
     const fontsReady = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 2500))]);
     let exiting = false, refreshed = false;
@@ -365,14 +388,14 @@
       exiting = true;
       statusEl.textContent = "Ready";
       body.classList.remove("is-loading");
-      ScrollTrigger.refresh();
-      refreshed = true; if (pre) { pre.dataset.refreshed = "1"; pre.classList.add("is-exit"); }
+      refreshed = true; if (pre) pre.classList.add("is-exit");
       stepEls.forEach((el) => el.classList.add("is-done"));
+      gsap.set(".preloader__panel", { willChange: "transform", force3D: true });
       gsap.timeline({ delay: .05, onComplete: () => { stopWave(); start(); } })
         .to(".ld-svg, .ld-node", { rotate: 25, scale: 1.15, opacity: 0, duration: .8, ease: "power3.in", transformOrigin: "50% 50%" }, .25)
         .to(".ld-mono", { scale: 2.2, opacity: 0, duration: .8, ease: "power3.in" }, .25)
         .to(".ld-name, .ld-role, .ld-status, .ld-steps, .ld-bar", { y: -24, opacity: 0, duration: .5, stagger: .05, ease: "power2.in" }, .2)
-        .to(".ld-wave, .ld-glow", { opacity: 0, duration: .7 }, .3)
+        .to(".ld-wave, .ld-glow", { opacity: 0, duration: .7, onComplete: stopWave }, .3)
         .set(".preloader", { background: "transparent" })
         .to(".preloader__panel--a", { yPercent: -100, duration: 1, ease: "expo.inOut" }, "-=.15")
         .to(".preloader__panel--b", { yPercent: 100, duration: 1, ease: "expo.inOut" }, "<")
@@ -393,7 +416,7 @@
     gsap.ticker.add(() => {
       const k = gsap.ticker.deltaRatio(60);           // 1 at 60fps, scales with frame time
       const fa = 1 - Math.pow(1 - 0.55, k);           // arrow: snappy but never jumpy
-      const fr = 1 - Math.pow(1 - (curState === "view" ? 0.2 : 0.14), k); // ring: soft trailing, a bit tighter as the View bubble
+      const fr = 1 - Math.pow(1 - (curState === "view" ? 0.34 : 0.16), k); // ring: soft trailing, a bit tighter as the View bubble
       cx += (mx - cx) * fa; cy += (my - cy) * fa;
       rx += (mx - rx) * fr; ry += (my - ry) * fr;
       cur.style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0)`;
@@ -710,7 +733,7 @@
 
   /* ---------- Repos ---------- */
   gsap.from(".repos__controls", { y: 30, opacity: 0, duration: .8, ease: "power3.out", scrollTrigger: { trigger: ".repos__controls", start: "top 90%" } });
-  document.addEventListener("repos:rendered", () => ScrollTrigger.refresh());
+  document.addEventListener("repos:rendered", queueRefresh);
 
   /* ---------- Journey: giant year swaps as steps pass ---------- */
   const yearEl = $("[data-year-display]"), labelEl = $("[data-label-display]");
@@ -738,6 +761,6 @@
   gsap.from(".resume__lead, .resume__actions > *", { y: 30, opacity: 0, duration: .8, stagger: .08, ease: "power3.out", scrollTrigger: { trigger: ".resume__lead", start: "top 88%" } });
   gsap.from(".contact__lead, .contact__email, .contact__list li", { y: 30, opacity: 0, duration: .8, stagger: .07, ease: "power3.out", scrollTrigger: { trigger: ".contact__info", start: "top 85%" } });
 
-  document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
-  window.addEventListener("load", () => ScrollTrigger.refresh());
+  document.fonts && document.fonts.ready.then(queueRefresh);
+  window.addEventListener("load", queueRefresh);
 })();
