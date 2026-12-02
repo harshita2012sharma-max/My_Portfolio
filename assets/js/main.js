@@ -145,10 +145,16 @@
           })
         });
         const out = await res.json().catch(() => ({}));
+        if (/activat/i.test(out.message || "")) {
+          // FormSubmit's one-time setup: the owner must click "Activate Form" in the email it sends
+          console.warn("FormSubmit:", out.message);
+          throw new Error("activation");
+        }
         if (!res.ok || String(out.success) === "false") throw new Error(out.message || res.status);
         note.textContent = "Thanks! Your message is on its way. I'll reply soon.";
         form.reset();
-      } catch (_) {
+      } catch (err) {
+        if (window.console) console.warn("Contact form:", err && err.message);
         // service down: open Gmail in the browser (never the desktop mail app)
         note.innerHTML = `Couldn't send right now. <a class="link-arrow" target="_blank" rel="noopener" href="${gmailCompose(subject, `${d.get("message")}\n\n— ${d.get("name")} (${d.get("email")})`)}">Send via Gmail instead</a>`;
         note.classList.add("is-error");
