@@ -1,0 +1,512 @@
+﻿[
+    {
+        "name":  "Touchstone",
+        "description":  "Test how well any AI model understands Hindi and Hinglish, with small, fair, reproducible exams. 11 tasks, 350 questions.",
+        "language":  "Python",
+        "html_url":  "https://github.com/harshita2012sharma-max/Touchstone",
+        "homepage":  "https://huggingface.co/spaces/20HARSHITA/touchstone",
+        "stargazers_count":  1,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-11-23T05:51:59Z",
+        "created_at":  "2026-11-19T07:05:07Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "Full_updated_SQL",
+        "description":  null,
+        "language":  "Python",
+        "html_url":  "https://github.com/harshita2012sharma-max/Full_updated_SQL",
+        "homepage":  null,
+        "stargazers_count":  1,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-11-21T05:00:07Z",
+        "created_at":  "2026-09-08T05:01:13Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "Langchain",
+        "description":  null,
+        "language":  "Jupyter Notebook",
+        "html_url":  "https://github.com/harshita2012sharma-max/Langchain",
+        "homepage":  null,
+        "stargazers_count":  1,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-11-04T08:35:19Z",
+        "created_at":  "2026-09-08T05:41:32Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "Document_Classification",
+        "description":  "This project combines PDF text extraction, NLP preprocessing, TF-IDF feature engineering, and Multinomial Naive Bayes classification to automatically categorize academic documents into subject areas.",
+        "language":  "Python",
+        "html_url":  "https://github.com/harshita2012sharma-max/Document_Classification",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-09-28T10:36:33Z",
+        "created_at":  "2026-06-04T04:51:59Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "practice_rest_and_fast_api",
+        "description":  null,
+        "language":  "Python",
+        "html_url":  "https://github.com/harshita2012sharma-max/practice_rest_and_fast_api",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-09-07T12:30:15Z",
+        "created_at":  "2026-09-07T12:29:21Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "self_Login_agent",
+        "description":  null,
+        "language":  "Python",
+        "html_url":  "https://github.com/harshita2012sharma-max/self_Login_agent",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-09-07T12:24:04Z",
+        "created_at":  "2026-09-04T07:05:53Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "RL_obstacle_avoidance_project",
+        "description":  null,
+        "language":  "C",
+        "html_url":  "https://github.com/harshita2012sharma-max/RL_obstacle_avoidance_project",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-09-07T12:21:33Z",
+        "created_at":  "2026-09-07T12:19:31Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "opencv_ocr_project_2",
+        "description":  null,
+        "language":  "HTML",
+        "html_url":  "https://github.com/harshita2012sharma-max/opencv_ocr_project_2",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-09-07T12:16:59Z",
+        "created_at":  "2026-09-07T12:15:28Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "telegram_automatic_member_extraction",
+        "description":  null,
+        "language":  "Jupyter Notebook",
+        "html_url":  "https://github.com/harshita2012sharma-max/telegram_automatic_member_extraction",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-09-07T12:13:12Z",
+        "created_at":  "2026-09-07T12:12:37Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "Bulk_personlised_mail_sender",
+        "description":  null,
+        "language":  "Python",
+        "html_url":  "https://github.com/harshita2012sharma-max/Bulk_personlised_mail_sender",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-09-07T12:05:58Z",
+        "created_at":  "2026-09-07T12:05:19Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "Machine-Learning",
+        "description":  null,
+        "language":  "Jupyter Notebook",
+        "html_url":  "https://github.com/harshita2012sharma-max/Machine-Learning",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-09-07T12:02:14Z",
+        "created_at":  "2026-07-18T13:18:28Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "Data_sets_for_practice",
+        "description":  null,
+        "language":  null,
+        "html_url":  "https://github.com/harshita2012sharma-max/Data_sets_for_practice",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-09-07T11:58:08Z",
+        "created_at":  "2026-09-07T11:57:17Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "game_of_thrones_dataset",
+        "description":  null,
+        "language":  null,
+        "html_url":  "https://github.com/harshita2012sharma-max/game_of_thrones_dataset",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-09-07T11:56:48Z",
+        "created_at":  "2026-09-07T11:55:10Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "Medicine_scan_ocr-project",
+        "description":  null,
+        "language":  "Python",
+        "html_url":  "https://github.com/harshita2012sharma-max/Medicine_scan_ocr-project",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-09-07T11:52:46Z",
+        "created_at":  "2026-09-07T11:51:15Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "Full_updated_python-",
+        "description":  null,
+        "language":  "Jupyter Notebook",
+        "html_url":  "https://github.com/harshita2012sharma-max/Full_updated_python-",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-07-18T13:06:37Z",
+        "created_at":  "2026-07-18T12:58:49Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "ml_Project_PDF_Classifier",
+        "description":  null,
+        "language":  "Python",
+        "html_url":  "https://github.com/harshita2012sharma-max/ml_Project_PDF_Classifier",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-07-18T12:54:48Z",
+        "created_at":  "2026-07-18T12:53:44Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "Data_Analysis-_project_OCR_Fast-api_crime-hotspot-detection",
+        "description":  null,
+        "language":  "Python",
+        "html_url":  "https://github.com/harshita2012sharma-max/Data_Analysis-_project_OCR_Fast-api_crime-hotspot-detection",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-07-18T12:51:18Z",
+        "created_at":  "2026-03-30T18:24:28Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "java-script",
+        "description":  null,
+        "language":  null,
+        "html_url":  "https://github.com/harshita2012sharma-max/java-script",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-07-13T08:38:31Z",
+        "created_at":  "2026-07-13T08:38:02Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "AI-MARKETING-CAMPAIGN-UPLOAD-AUTOMATION",
+        "description":  null,
+        "language":  "Python",
+        "html_url":  "https://github.com/harshita2012sharma-max/AI-MARKETING-CAMPAIGN-UPLOAD-AUTOMATION",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-07-04T13:18:06Z",
+        "created_at":  "2026-07-04T13:15:15Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "Project_AI_Content_Automation_Pipeline",
+        "description":  null,
+        "language":  "Python",
+        "html_url":  "https://github.com/harshita2012sharma-max/Project_AI_Content_Automation_Pipeline",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-06-11T04:48:46Z",
+        "created_at":  "2026-06-11T04:40:13Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "Google_maps_bussiness_detector",
+        "description":  null,
+        "language":  null,
+        "html_url":  "https://github.com/harshita2012sharma-max/Google_maps_bussiness_detector",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-06-06T05:54:52Z",
+        "created_at":  "2026-06-06T05:54:51Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "Natural-Language-Processing-NLP-",
+        "description":  null,
+        "language":  "Jupyter Notebook",
+        "html_url":  "https://github.com/harshita2012sharma-max/Natural-Language-Processing-NLP-",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-06-01T16:28:01Z",
+        "created_at":  "2026-05-22T11:11:23Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "my_project_dl",
+        "description":  null,
+        "language":  null,
+        "html_url":  "https://github.com/harshita2012sharma-max/my_project_dl",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-05-16T06:51:42Z",
+        "created_at":  "2026-05-16T06:51:42Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "dlops_classifier2_project",
+        "description":  null,
+        "language":  null,
+        "html_url":  "https://github.com/harshita2012sharma-max/dlops_classifier2_project",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-05-16T06:44:42Z",
+        "created_at":  "2026-05-16T06:44:41Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "DLOPS_BA_P-Project-",
+        "description":  null,
+        "language":  "Jupyter Notebook",
+        "html_url":  "https://github.com/harshita2012sharma-max/DLOPS_BA_P-Project-",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-05-11T05:14:51Z",
+        "created_at":  "2026-04-24T17:03:46Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "DlopsClassifier_project-second-",
+        "description":  null,
+        "language":  "Jupyter Notebook",
+        "html_url":  "https://github.com/harshita2012sharma-max/DlopsClassifier_project-second-",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-05-11T04:57:16Z",
+        "created_at":  "2026-05-11T04:53:58Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "n8n-project-current-bitcoin-price-",
+        "description":  null,
+        "language":  null,
+        "html_url":  "https://github.com/harshita2012sharma-max/n8n-project-current-bitcoin-price-",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-04-26T18:11:11Z",
+        "created_at":  "2026-04-26T18:10:53Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "n8n_project-order-alert-with-mail-",
+        "description":  null,
+        "language":  null,
+        "html_url":  "https://github.com/harshita2012sharma-max/n8n_project-order-alert-with-mail-",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-04-24T16:46:25Z",
+        "created_at":  "2026-04-24T16:45:33Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "ML-project-Bagging-",
+        "description":  null,
+        "language":  "Python",
+        "html_url":  "https://github.com/harshita2012sharma-max/ML-project-Bagging-",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-03-09T07:41:27Z",
+        "created_at":  "2026-03-09T07:36:26Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "ML_project-Bagging-",
+        "description":  null,
+        "language":  null,
+        "html_url":  "https://github.com/harshita2012sharma-max/ML_project-Bagging-",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-03-09T07:33:47Z",
+        "created_at":  "2026-03-09T07:33:47Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "PROJECT-Predictive-Maintenance-Platform-Using-Machine-Learning-",
+        "description":  "AI-powered predictive maintenance platform that forecasts equipment failures using Machine Learning and real-time sensor data.",
+        "language":  "HTML",
+        "html_url":  "https://github.com/harshita2012sharma-max/PROJECT-Predictive-Maintenance-Platform-Using-Machine-Learning-",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-02-27T18:59:51Z",
+        "created_at":  "2026-02-27T18:57:17Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "ML_Project-3-Intelligent-ML-Driven-Decision-Override-and-Risk-Control-System-",
+        "description":  null,
+        "language":  "Python",
+        "html_url":  "https://github.com/harshita2012sharma-max/ML_Project-3-Intelligent-ML-Driven-Decision-Override-and-Risk-Control-System-",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-02-07T15:53:00Z",
+        "created_at":  "2026-02-07T15:50:21Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "ML_Project-2-AI-Based-Inventory-Demand-Forecasting-Auto-Reorder-System-",
+        "description":  "AI-powered inventory demand forecasting system that predicts future product demand using machine learning and automatically triggers reorder alerts to prevent stockouts and overstocking.",
+        "language":  "Jupyter Notebook",
+        "html_url":  "https://github.com/harshita2012sharma-max/ML_Project-2-AI-Based-Inventory-Demand-Forecasting-Auto-Reorder-System-",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2026-01-16T06:24:38Z",
+        "created_at":  "2026-01-16T06:14:28Z",
+        "topics":  [
+
+                   ]
+    },
+    {
+        "name":  "2012-python",
+        "description":  null,
+        "language":  "Jupyter Notebook",
+        "html_url":  "https://github.com/harshita2012sharma-max/2012-python",
+        "homepage":  null,
+        "stargazers_count":  0,
+        "forks_count":  0,
+        "fork":  false,
+        "updated_at":  "2025-11-15T02:55:47Z",
+        "created_at":  "2025-10-14T05:45:36Z",
+        "topics":  [
+
+                   ]
+    }
+]

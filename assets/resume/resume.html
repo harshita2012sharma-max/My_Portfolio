@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Harshita Sharma — Resume</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 8.9pt/1.3 "Segoe UI", "Inter", Arial, sans-serif; color: #1d1d1f; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; overflow: hidden; padding: 9mm 12mm 7mm; position: relative; }
+  .page::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: linear-gradient(90deg, #AA3604, #EC6B0F); }
+  header { text-align: center; margin-bottom: 7px; }
+  h1 { margin: 0; font: 700 22pt/1.1 Georgia, "Times New Roman", serif; letter-spacing: .02em; color: #1E0E09; }
+  h1 span { color: #C2500A; }
+  .title { margin-top: 3px; font-size: 10.5pt; font-weight: 600; color: #5A200A; }
+  .contact { margin-top: 4px; font-size: 8.8pt; color: #444; }
+  .contact a { color: #444; text-decoration: none; }
+  .contact .sep { color: #C2500A; margin: 0 6px; }
+  h2 { margin: 7px 0 3px; padding-bottom: 2px; font-size: 10pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #AA3604; border-bottom: 1.2px solid #E8C4A8; }
+  p { margin: 0; }
+  ul { margin: 2px 0 0; padding-left: 14px; }
+  li { margin: .5px 0; }
+  li::marker { color: #C2500A; }
+  .skills { display: grid; grid-template-columns: 118px 1fr; gap: 1.5px 10px; }
+  .skills b { font-weight: 600; color: #1E0E09; }
+  .job, .proj { margin-top: 3px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .row b { font-size: 10pt; color: #1E0E09; }
+  .row .when { font-size: 8.8pt; color: #555; white-space: nowrap; }
+  .stack { font-size: 8.6pt; font-style: italic; color: #5B4A41; }
+  .tag { font-size: 8.4pt; color: #C2500A; font-weight: 600; }
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+
+  /* ---------- Dark theme: matches the portfolio site ---------- */
+  html.dark, html.dark body { background: #0D0908; }
+  .dark .page {
+    color: #D9C7BC;
+    background:
+      radial-gradient(120% 40% at 50% 0%, rgba(170, 54, 4, .28), transparent 70%),
+      radial-gradient(80% 30% at 100% 100%, rgba(90, 32, 10, .35), transparent 70%),
+      #0D0908;
+  }
+  .dark h1 { color: #FFF7F1; font-family: "Anton", Impact, "Arial Narrow", sans-serif; font-weight: 400; font-size: 25pt; line-height: 1; letter-spacing: .03em; }
+  .dark header { margin-bottom: 4px; }
+  .dark h1 span { color: #EC6B0F; }
+  .dark .title { color: #FF8A2B; }
+  .dark .contact, .dark .contact a { color: #B9A397; }
+  .dark .contact .sep { color: #EC6B0F; }
+  .dark h2 { color: #EC6B0F; border-bottom-color: rgba(170, 54, 4, .55); }
+  .dark b, .dark .skills b, .dark .row b { color: #FFF7F1; }
+  .dark .row .when { color: #A87C64; }
+  .dark .stack { color: #A87C64; }
+  .dark .tag { color: #FF8A2B; }
+  .dark li::marker { color: #EC6B0F; }
+  .dark .skills span { color: #D9C7BC; }
+
+  /* embedded preview on the website */
+  .embed body { overflow: hidden; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" />
+<script>
+  // ?theme=dark → site-matching dark version, &embed → no scrollbars (used by the website preview)
+  (function () {
+    var q = location.search;
+    if (/theme=dark/.test(q)) document.documentElement.classList.add("dark");
+    if (/embed/.test(q)) document.documentElement.classList.add("embed");
+  })();
+</script>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>HARSHITA <span>SHARMA</span></h1>
+    <p class="title">AI/ML Engineer · LLM Applications, RAG &amp; AI Automation</p>
+    <p class="contact">
+      Jaipur, Rajasthan, India<span class="sep">|</span>+91 89498 25682<span class="sep">|</span><a href="mailto:harshita2012sharma@gmail.com">harshita2012sharma@gmail.com</a><br />
+      <a href="https://www.linkedin.com/in/harshitasharma20">linkedin.com/in/harshitasharma20</a><span class="sep">|</span><a href="https://github.com/harshita2012sharma-max">github.com/harshita2012sharma-max</a><span class="sep">|</span><a href="https://harshita2012sharma-max.github.io">harshita2012sharma-max.github.io</a>
+    </p>
+  </header>
+
+  <h2>Professional Summary</h2>
+  <p>AI/ML Engineer specialising in <b>LLM applications, Retrieval-Augmented Generation (RAG) and production AI automation</b>. Builds complete systems end to end, from document ingestion, vector search and prompt design to FastAPI/Flask backends, scheduled pipelines and CI/CD. Currently shipping LLM-driven workflows at Qubitron Labs; previously built AI automation and ML solutions at Dotsquares. B.Sc. Mathematics graduate who owns projects from design to deployment.</p>
+
+  <h2>Technical Skills</h2>
+  <div class="skills">
+    <b>GenAI, LLMs &amp; RAG</b><span>LangChain, RAG pipelines, Embeddings (BGE-M3), pgvector, ChromaDB, Hybrid Search, Reranking, Prompt Engineering, Tool Calling, Structured Outputs, AI Agents, LiteLLM, Hugging Face, Ollama, Groq / Gemini / OpenAI / Claude APIs, LLM Evaluation</span>
+    <b>Machine Learning</b><span>Scikit-learn, XGBoost, Random Forest, Bagging, Feature Engineering, Cross-Validation, Hyperparameter Tuning, Precision / Recall / F1, Error Analysis</span>
+    <b>Deep Learning &amp; CV</b><span>PyTorch, TensorFlow / Keras, CNNs, Transformers, NLP, OpenCV, OCR (Tesseract), Reinforcement Learning (Stable-Baselines3, Gymnasium)</span>
+    <b>Backend &amp; Data</b><span>Python, SQL, FastAPI, Flask, REST APIs, SQLAlchemy, Alembic, Celery, Redis, APScheduler, PostgreSQL, MySQL, Pandas, NumPy</span>
+    <b>MLOps &amp; DevOps</b><span>Docker, GitHub Actions (CI/CD, cron), AWS (EC2, ECR), Pytest, Git / GitHub, PyPI Packaging, Hugging Face Spaces</span>
+    <b>Automation</b><span>n8n, Playwright, Google APIs (Places, Gmail, Drive, YouTube), Google / Meta / Bing Ads APIs, Telegram API, Streamlit</span>
+  </div>
+
+  <h2>Professional Experience</h2>
+  <div class="job">
+    <div class="row"><b>AI/ML Engineer — Qubitron Labs</b><span class="when">Jaipur, India · Present</span></div>
+    <ul>
+      <li>Build LLM-powered automation workflows with Python, n8n and LLM APIs; iterate on prompts and validate outputs for accuracy and formatting before release.</li>
+      <li>Automated multi-platform marketing campaign uploads by integrating third-party ad APIs, removing manual data entry and shortening campaign turnaround.</li>
+      <li>Productionised scheduled pipelines with GitHub Actions and automated email reports, replacing manual research.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="row"><b>AI Automation &amp; ML Engineer — Dotsquares</b><span class="when">Jaipur, India · 2024 – 2025</span></div>
+    <ul>
+      <li>Built Python automations that replaced repetitive manual work for client teams: bulk personalised email campaigns, scheduled data extraction and auto-generated reports.</li>
+      <li>Developed and deployed ML models (classification, forecasting, NLP) with Scikit-learn and served them as FastAPI / Flask REST APIs.</li>
+      <li>Built OCR + OpenCV pipelines that turn scanned documents into clean, structured data, using confusion-matrix error analysis to keep accuracy honest.</li>
+      <li>Integrated LLM APIs into business workflows, from prompt design and output validation to production hand-off.</li>
+    </ul>
+  </div>
+
+  <h2>Projects</h2>
+  <div class="proj">
+    <div class="row"><b>Doc2Bot — No-code RAG Chatbot Platform</b><span class="stack">FastAPI, PostgreSQL + pgvector, Celery, Redis, MinIO/S3, LiteLLM, BGE-M3, Next.js</span></div>
+    <ul>
+      <li>Businesses upload documents and get a branded chatbot embeddable with one line of script; multi-tenant workspaces, per-bot API keys, strict data isolation.</li>
+      <li>RAG pipeline: background ingestion (chunking, BGE-M3 embeddings in pgvector), hybrid search with reranking, streamed answers with page-level citations, AutoRAG self-tuning of chunk size and top-k.</li>
+    </ul>
+  </div>
+  <div class="proj">
+    <div class="row"><b>Touchstone — Hindi &amp; Hinglish LLM Evaluation</b><span class="tag">Open source · PyPI · HF Spaces</span></div>
+    <ul>
+      <li>Toolkit that tests how well any AI model understands Hindi and Hinglish: 11 tasks, 350 questions, one command; scores final answers and reasoning separately and saves every prompt and reply.</li>
+    </ul>
+  </div>
+  <div class="proj">
+    <div class="row"><b>AdPulse — AI Marketing Campaign Automation</b><span class="stack">Python, Flask, MySQL, APScheduler, Groq API, Ads APIs</span></div>
+    <ul>
+      <li>Generates ad content with an LLM and publishes to Google, Meta and Bing Ads through a pluggable adapter layer, with budget rules, scheduled sync, PDF reports, anomaly detection and ROI prediction.</li>
+    </ul>
+  </div>
+  <div class="twocol">
+    <div class="proj">
+      <div class="row"><b>Bulk Personalised Mail Sender</b></div>
+      <ul><li>Multi-user mail-merge with AI-assisted templates, per-user daily quotas (0–500), randomised send times and a live sent / seen / replied dashboard (Python, Gmail API).</li></ul>
+    </div>
+    <div class="proj">
+      <div class="row"><b>AI Content Pipeline</b></div>
+      <ul><li>Daily, hands-free YouTube Shorts pipeline: Groq-written script, gTTS voiceover, MoviePy render, Drive backup and automatic YouTube upload.</li></ul>
+    </div>
+    <div class="proj">
+      <div class="row"><b>Google Maps New Business Detector</b><span class="tag">Client</span></div>
+      <ul><li>Daily lead pipeline on GitHub Actions: Places API + ValueSERP, validation and de-duplication into MySQL, automatic Gmail alerts.</li></ul>
+    </div>
+    <div class="proj">
+      <div class="row"><b>FIR Crime Intelligence Dashboard</b></div>
+      <ul><li>OCR pipeline (OpenCV + Tesseract) that extracts FIR fields from scanned PDFs into a Leaflet crime-hotspot map and Excel export.</li></ul>
+    </div>
+  </div>
+
+  <h2>Education</h2>
+  <div class="row"><b>B.Sc. Mathematics — S.S. Jain Subodh Mahila Mahavidyalaya, Jaipur</b><span class="when">2022 – 2025</span></div>
+  <p>Coursework: Linear Algebra, Probability &amp; Statistics, Calculus · Class XII (2022), Choudhary Public School: Mathematics 99/100</p>
+</div>
+</body>
+</html>
