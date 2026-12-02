@@ -895,3 +895,6 @@ html { scrollbar-gutter: stable; }
 /* hover zooms already on their own layer, no repaint when they start */
 .flow__media img, .project-card__img { will-change: transform; }
 .preloader__panel { backface-visibility: hidden; }
+/* cursor morphs quickly so section changes feel instant */
+.cursor-ring::before { transition: transform .3s cubic-bezier(.22, 1, .36, 1), background .25s, border-color .25s; }
+.cursor-ring__label { transition: opacity .2s, transform .3s cubic-bezier(.22, 1, .36, 1); }

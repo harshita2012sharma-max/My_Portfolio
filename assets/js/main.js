@@ -422,9 +422,9 @@
       cur.style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0)`;
       ring.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0)`;
     });
-    let curState = "";
-    document.addEventListener("pointerover", (e) => {
-      const t = e.target;
+    let curState = "", seen = false;
+    const setState = (t) => {
+      if (!t || !t.closest) t = document.body;
       const text = !!t.closest("input, textarea");
       const view = !text && !!t.closest('[data-cursor="view"]') && !t.closest("a, button");
       const hover = !text && !view && !!t.closest("a, button, label, .layer");
@@ -436,7 +436,17 @@
         el.classList.toggle("is-text", next === "text");
         el.classList.toggle("is-hover", next === "hover");
       });
-    });
+    };
+    document.addEventListener("pointerover", (e) => { seen = true; setState(e.target); });
+    // scrolling moves content under a still mouse without any pointer event: re-check once per frame
+    let scrollCheck = 0, settle = 0;
+    window.addEventListener("scroll", () => {
+      if (!seen) return;
+      clearTimeout(settle);                      // once more after scrolling stops (cards may still be easing in)
+      settle = setTimeout(() => setState(document.elementFromPoint(mx, my)), 180);
+      if (scrollCheck) return;
+      scrollCheck = requestAnimationFrame(() => { scrollCheck = 0; setState(document.elementFromPoint(mx, my)); });
+    }, { passive: true });
     document.addEventListener("click", (e) => {
       const card = e.target.closest('[data-cursor="view"]');
       if (!card || e.target.closest("a, button")) return;
