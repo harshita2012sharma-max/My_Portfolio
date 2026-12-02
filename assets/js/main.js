@@ -105,15 +105,19 @@
     btn.addEventListener("click", async () => {
       const label = $("[data-copy-label]", btn);
       try { await navigator.clipboard.writeText(btn.dataset.copy); label.textContent = "Copied ✓"; }
-      catch (_) { window.location.href = "mailto:" + btn.dataset.copy; }
+      catch (_) { label.textContent = btn.dataset.copy; }
       setTimeout(() => (label.textContent = "Click to copy"), 2000);
     });
   });
 
-  /* ---------- Contact form (opens mail app, no backend) ---------- */
+  /* ---------- Contact form: sent in the background (FormSubmit), no mail app ---------- */
+  const MAIL_TO = "harshita2012sharma@gmail.com";
+  const gmailCompose = (subject = "", body = "") =>
+    `https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL_TO}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  $$("[data-gmail]").forEach((a) => (a.href = gmailCompose("Hello Harshita")));
   const form = $("[data-contact-form]");
   if (form) {
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const note = $("[data-form-note]", form);
       let ok = true;
@@ -126,10 +130,31 @@
       if (!ok) { note.textContent = "Please fill in every field with a valid email."; note.classList.add("is-error"); return; }
       note.classList.remove("is-error");
       const d = new FormData(form);
-      const subject = encodeURIComponent(`Portfolio enquiry from ${d.get("name")}`);
-      const bodyTxt = encodeURIComponent(`${d.get("message")}\n\n— ${d.get("name")} (${d.get("email")})`);
-      window.location.href = `mailto:harshita2012sharma@gmail.com?subject=${subject}&body=${bodyTxt}`;
-      note.textContent = "Opening your email app…";
+      if (d.get("_honey")) return;                                   // bot filled the hidden field
+      const subject = `Portfolio enquiry from ${d.get("name")}`;
+      const btn = $("button[type=submit]", form);
+      btn.disabled = true;
+      note.textContent = "Sending…";
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${MAIL_TO}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            name: d.get("name"), email: d.get("email"), message: d.get("message"),
+            _subject: subject, _replyto: d.get("email"), _template: "table", _captcha: "false"
+          })
+        });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || String(out.success) === "false") throw new Error(out.message || res.status);
+        note.textContent = "Thanks! Your message is on its way. I'll reply soon.";
+        form.reset();
+      } catch (_) {
+        // service down: open Gmail in the browser (never the desktop mail app)
+        note.innerHTML = `Couldn't send right now. <a class="link-arrow" target="_blank" rel="noopener" href="${gmailCompose(subject, `${d.get("message")}\n\n— ${d.get("name")} (${d.get("email")})`)}">Send via Gmail instead</a>`;
+        note.classList.add("is-error");
+      } finally {
+        btn.disabled = false;
+      }
     });
   }
 

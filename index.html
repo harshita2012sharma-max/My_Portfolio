@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;1,600;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=23" />
+  <link rel="stylesheet" href="assets/css/style.css?v=25" />
 
   <script type="application/ld+json">
   {
@@ -171,7 +171,7 @@
           <ul class="about__socials">
             <li><a href="https://github.com/harshita2012sharma-max" target="_blank" rel="noopener" aria-label="GitHub" class="icon-btn"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a></li>
             <li><a href="https://www.linkedin.com/in/harshitasharma20" target="_blank" rel="noopener" aria-label="LinkedIn" class="icon-btn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a></li>
-            <li><a href="mailto:harshita2012sharma@gmail.com" aria-label="Email" class="icon-btn"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a></li>
+            <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=harshita2012sharma@gmail.com" data-gmail target="_blank" rel="noopener" aria-label="Email" class="icon-btn"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a></li>
           </ul>
         </div>
       </div>
@@ -378,8 +378,21 @@
         </header>
         <div class="activity__grid">
           <div class="panel activity__chart">
-            <h3>Contributions</h3>
-            <img src="https://ghchart.rshah.org/EC6B0F/harshita2012sharma-max" alt="GitHub contribution chart for harshita2012sharma-max" loading="lazy" width="720" height="112" />
+            <div class="contrib__top">
+              <h3>Contributions</h3>
+              <span class="mono contrib__updated" data-contrib-updated></span>
+            </div>
+            <ul class="contrib__stats" data-contrib-stats>
+              <li><b data-k="total">—</b><span>in the last year</span></li>
+              <li><b data-k="active_days">—</b><span>active days</span></li>
+              <li><b data-k="best">—</b><span>best day</span></li>
+              <li><b data-k="longest_streak">—</b><span>longest streak</span></li>
+            </ul>
+            <div class="contrib__scroll">
+              <div class="contrib__months" data-contrib-months></div>
+              <div class="contrib__grid" data-contrib-grid role="img" aria-label="GitHub contribution calendar for harshita2012sharma-max"></div>
+            </div>
+            <div class="contrib__legend mono"><span>less</span><i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i><span>more</span></div>
             <a class="link-arrow" href="https://github.com/harshita2012sharma-max" target="_blank" rel="noopener">Open GitHub profile <i class="arrow"></i></a>
           </div>
           <div class="panel">
@@ -438,7 +451,8 @@
             <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" type="text" autocomplete="name" required /></div>
             <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required /></div>
             <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" rows="5" required></textarea></div>
-            <p class="form-note" data-form-note role="status"></p>
+            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <p class="form-note" data-form-note role="status" aria-live="polite"></p>
             <button type="submit" class="btn btn--primary magnetic">Send Message <i class="arrow"></i></button>
           </form>
         </div>
@@ -460,8 +474,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="assets/js/projects-data.js?v=23" defer></script>
-  <script src="assets/js/github.js?v=23" defer></script>
-  <script src="assets/js/main.js?v=23" defer></script>
+  <script src="assets/js/projects-data.js?v=25" defer></script>
+  <script src="assets/js/github.js?v=25" defer></script>
+  <script src="assets/js/main.js?v=25" defer></script>
 </body>
 </html>

@@ -110,13 +110,63 @@
       state.lang = b.dataset.lang; state.shown = PAGE; render();
     });
 
-    // Language bars
+    // Language bars: every language used inside the repos (snapshot), primary language as fallback
     if (langsEl) {
-      langsEl.innerHTML = langs.map(([l, n]) => `
-        <li><div class="row"><span>${esc(l)}</span><span>${n} repos · ${Math.round(n / repos.length * 100)}%</span></div>
-        <div class="bar"><i style="--w:${(n / langs[0][1]) * 100}%"></i></div></li>`).join("");
+      const bars = (rows, total) => {
+        const top = rows[0][1];
+        langsEl.innerHTML = rows.map(([l, n]) => `
+          <li><div class="row"><span>${esc(l)}</span><span>used in ${n} repo${n === 1 ? "" : "s"} · ${Math.round(n / total * 100)}%</span></div>
+          <div class="bar"><i style="--w:${(n / top) * 100}%"></i></div></li>`).join("");
+      };
+      bars(langs.filter(([l]) => l !== "Other"), repos.length);
+      fetch("data/languages.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => {
+        const rows = (d.languages || []).slice(0, 8).map((x) => [x.lang, x.repos]);
+        if (rows.length) bars(rows, d.repos || repos.length);
+      }).catch(() => {});
     }
   }
+
+  /* ---------- Contribution calendar (snapshot from scripts/update_github.py) ---------- */
+  (async function contributions() {
+    const gridEl = document.querySelector("[data-contrib-grid]");
+    if (!gridEl) return;
+    let c;
+    try { c = await (await fetch("data/contributions.json", { cache: "no-cache" })).json(); } catch (_) { return; }
+    const days = c.days || [];
+    if (!days.length) return;
+    const fmt = (iso, o) => new Date(iso + "T00:00:00").toLocaleDateString("en-GB", o);
+    // pad so the first column starts on Sunday, like GitHub
+    const lead = new Date(days[0].d + "T00:00:00").getDay();
+    const cells = Array(lead).fill('<i class="is-pad"></i>');
+    days.forEach((x, k) => {
+      const w = Math.floor((k + lead) / 7);
+      const tip = `${x.c || "No"} contribution${x.c === 1 ? "" : "s"} on ${fmt(x.d, { day: "numeric", month: "short", year: "numeric" })}`;
+      cells.push(`<i data-l="${x.l}" style="--w:${w}" title="${tip}"></i>`);
+    });
+    gridEl.innerHTML = cells.join("");
+    gridEl.parentElement.style.setProperty("--weeks", Math.ceil(cells.length / 7));
+    // month labels at the first week each month starts
+    const monthsEl = document.querySelector("[data-contrib-months]");
+    let lastM = -1;
+    const marks = [];
+    days.forEach((x, k) => {
+      const m = new Date(x.d + "T00:00:00").getMonth();
+      if (m !== lastM && (k + lead) % 7 === 0) { marks.push([Math.floor((k + lead) / 7), fmt(x.d, { month: "short" })]); lastM = m; }
+    });
+    if (marks.length > 1 && marks[1][0] - marks[0][0] < 3) marks.shift();   // no squeezed first label
+    monthsEl.innerHTML = marks.map(([w, t]) => `<span style="--w:${w}">${t}</span>`).join("");
+    const set = (k, v) => { const el = document.querySelector(`[data-contrib-stats] [data-k="${k}"]`); if (el) el.textContent = v; };
+    set("total", c.total);
+    set("active_days", c.active_days);
+    set("best", c.best_day ? c.best_day.c : 0);
+    set("longest_streak", `${c.longest_streak}d`);
+    const up = document.querySelector("[data-contrib-updated]");
+    if (up) up.textContent = `updated ${fmt(c.updated, { day: "numeric", month: "short", year: "numeric" })}`;
+    // cells sweep in once, column by column
+    const scroller = gridEl.parentElement;
+    scroller.scrollLeft = scroller.scrollWidth;                      // newest weeks visible on small screens
+    new IntersectionObserver((es, io) => es.forEach((e) => { if (e.isIntersecting) { gridEl.classList.add("is-in"); io.disconnect(); } }), { threshold: .3 }).observe(gridEl);
+  })();
 
   let t;
   searchEl.addEventListener("input", () => {

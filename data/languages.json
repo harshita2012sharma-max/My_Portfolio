@@ -1,0 +1,51 @@
+{
+ "updated": "2026-12-02",
+ "repos": 30,
+ "languages": [
+  {
+   "lang": "Python",
+   "repos": 20,
+   "bytes": 1075093
+  },
+  {
+   "lang": "Jupyter Notebook",
+   "repos": 10,
+   "bytes": 8310236
+  },
+  {
+   "lang": "HTML",
+   "repos": 8,
+   "bytes": 232407
+  },
+  {
+   "lang": "CSS",
+   "repos": 6,
+   "bytes": 91562
+  },
+  {
+   "lang": "Dockerfile",
+   "repos": 3,
+   "bytes": 1315
+  },
+  {
+   "lang": "JavaScript",
+   "repos": 2,
+   "bytes": 12151
+  },
+  {
+   "lang": "TypeScript",
+   "repos": 1,
+   "bytes": 73021
+  },
+  {
+   "lang": "Jinja",
+   "repos": 1,
+   "bytes": 8845
+  },
+  {
+   "lang": "Mako",
+   "repos": 1,
+   "bytes": 468
+  }
+ ]
+}
