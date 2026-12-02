@@ -820,3 +820,6 @@ body::after {
 .is-exit .ld-l--ring, .is-exit .ld-streaks { animation: none; }
 .ld-motes i { box-shadow: none; }
 .ld-wave { will-change: auto; }
+
+/* grid children may shrink; the heatmap scrolls inside its card on small screens */
+.activity__grid > * { min-width: 0; }
