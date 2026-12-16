@@ -1010,3 +1010,6 @@ html.touch-fx .giant-row .char::before, html.touch-fx .giant-row .char::after { 
 html.touch-fx .head__title em, html.touch-fx .about__title em, html.touch-fx .boot__big em, html.touch-fx .stage__role span,
 html.touch-fx .stage__stats b, html.touch-fx .journey__year, html.touch-fx .layer__word::after { animation: none; }
 @media (prefers-reduced-motion: reduce) { .head__title em, .about__title em, .boot__big em, .stage__role span, .stage__stats b, .journey__year, .layer__word::after { animation: none; } }
+/* email always on one line: size to its own column width */
+.contact__info { container-type: inline-size; min-width: 0; }
+.contact__email span { font-size: min(50px, 7.2cqi); white-space: nowrap; }
