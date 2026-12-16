@@ -8,12 +8,12 @@
   const PAGE = 9;
 
   const LANG_COLORS = {
-    "Python": "#EC6B0F",
-    "Jupyter Notebook": "#FF9F5A",
-    "HTML": "#AA3604",
-    "C": "#A87C64",
-    "JavaScript": "#E2D1C7",
-    "Other": "#5B4A41"
+    "Python": "#D1D5DB",
+    "Jupyter Notebook": "#E5E7EB",
+    "HTML": "#7B838E",
+    "C": "#AEB4BE",
+    "JavaScript": "#E7EAEE",
+    "Other": "#626B76"
   };
 
   const grid = document.querySelector("[data-repos]");
@@ -189,6 +189,10 @@
     await prep;
     repos = (Array.isArray(data) ? data : []).filter((r) => !r.fork && r.name !== `${USER}.github.io`);
     document.querySelectorAll("[data-repo-count]").forEach((el) => (el.textContent = repos.length));
+    // total includes private repos (not visible to the public API): private = total - public
+    const totalEl = document.querySelector("[data-repo-total]");
+    const total = totalEl ? +totalEl.dataset.repoTotal : 0;
+    document.querySelectorAll("[data-repo-private]").forEach((el) => (el.textContent = Math.max(0, total - repos.length)));
     const live = document.querySelector('[data-live="repos"]');
     if (live) live.dataset.counter = repos.length;
     buildFilters();

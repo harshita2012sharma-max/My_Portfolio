@@ -186,7 +186,7 @@
     let w, h, on = true, t = 0, last = performance.now();
     const size = () => { w = cv.clientWidth * SCALE; h = cv.clientHeight * SCALE; cv.width = w; cv.height = h; };
     size(); addEventListener("resize", size);
-    const BUCKETS = 5, colors = ["#EC6B0F", "#FFB070"];
+    const BUCKETS = 5, colors = ["#D1D5DB", "#FFFFFF"];
     let odd = false;
     const frame = (now) => {
       if (!on) return;
@@ -222,7 +222,7 @@
 
   /* ---------- Splitting helpers ---------- */
   function splitChars(el) {
-    el.innerHTML = [...el.textContent].map((c) => `<span class="char">${c === " " ? "&nbsp;" : c}</span>`).join("");
+    el.innerHTML = [...el.textContent].map((c) => `<span class="char" data-c="${c === " " ? "" : c}">${c === " " ? "&nbsp;" : c}</span>`).join("");
     return $$(".char", el);
   }
   function splitTokens(el) {
@@ -530,7 +530,7 @@
         for (let j = i + 1; j < nodes.length; j++) {
           const b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
           if (d2 < LINK * LINK) {
-            ctx.strokeStyle = `rgba(170, 54, 4, ${(1 - Math.sqrt(d2) / LINK) * .45})`;
+            ctx.strokeStyle = `rgba(156, 163, 175, ${(1 - Math.sqrt(d2) / LINK) * .45})`;
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           }
         }
@@ -539,7 +539,7 @@
           ctx.strokeStyle = `rgba(255, 138, 43, ${(1 - md / (MOUSE * 1.3)) * .7})`;
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
         }
-        ctx.fillStyle = md < MOUSE ? "#FF8A2B" : `rgba(236, 107, 15, ${.45 + Math.sin(a.p) * .25})`;
+        ctx.fillStyle = md < MOUSE ? "#F5F7FA" : `rgba(209, 213, 219, ${.45 + Math.sin(a.p) * .25})`;
         ctx.beginPath(); ctx.arc(a.x, a.y, md < MOUSE ? a.r + 1.2 : a.r, 0, 6.283); ctx.fill();
       }
     });

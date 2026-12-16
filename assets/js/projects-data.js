@@ -260,14 +260,14 @@ window.AUTOMATIONS = [
 
 /* Decorative SVG art per project type (no external images needed). */
 window.PROJECT_ART = (function () {
-  const o = "#EC6B0F", r = "#AA3604", iv = "#E2D1C7";
+  const o = "#D1D5DB", r = "#7B838E", iv = "#E7EAEE";
   const wrap = (inner) => `<svg class="art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${inner}</svg>`;
   return {
     rag: wrap(`
       <g stroke="${r}" stroke-width=".8" fill="none" opacity=".8">
         <path d="M60 90 L120 50 L120 130 Z"/><path d="M120 50 L190 70 L190 120 L120 130"/><path d="M190 70 L250 90 L190 120"/>
       </g>
-      ${[[60,90],[120,50],[120,130],[190,70],[190,120],[250,90]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i===5?9:5}" fill="${i===5?o:'#0D0908'}" stroke="${o}" stroke-width="1.5"/>`).join("")}
+      ${[[60,90],[120,50],[120,130],[190,70],[190,120],[250,90]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i===5?9:5}" fill="${i===5?o:'#111315'}" stroke="${o}" stroke-width="1.5"/>`).join("")}
       <circle cx="250" cy="90" r="18" fill="none" stroke="${o}" opacity=".35"/>
       <g opacity=".5"><rect x="30" y="30" width="34" height="44" rx="2" fill="none" stroke="${iv}"/><path d="M36 40h22M36 48h22M36 56h14" stroke="${iv}"/></g>`),
     eval: wrap(`
@@ -281,7 +281,7 @@ window.PROJECT_ART = (function () {
       <g fill="${o}"><circle cx="240" cy="40" r="4"/><circle cx="255" cy="28" r="2.5"/><circle cx="270" cy="44" r="3"/></g>`),
     map: wrap(`
       <g stroke="${r}" stroke-width=".7" opacity=".7">${[0,1,2,3,4,5,6].map(i=>`<line x1="${i*50}" y1="0" x2="${i*50+40}" y2="180"/><line x1="0" y1="${i*30}" x2="320" y2="${i*30+20}"/>`).join("")}</g>
-      ${[[90,80],[200,60],[160,120],[250,130]].map(([x,y],i)=>`<g transform="translate(${x},${y})"><path d="M0 0 C-12 -14 -12 -30 0 -30 C12 -30 12 -14 0 0Z" fill="${i===1?o:'#1E0E09'}" stroke="${o}" stroke-width="1.5"/><circle cy="-19" r="4" fill="${i===1?'#0D0908':o}"/></g>`).join("")}
+      ${[[90,80],[200,60],[160,120],[250,130]].map(([x,y],i)=>`<g transform="translate(${x},${y})"><path d="M0 0 C-12 -14 -12 -30 0 -30 C12 -30 12 -14 0 0Z" fill="${i===1?o:'#1B1E22'}" stroke="${o}" stroke-width="1.5"/><circle cy="-19" r="4" fill="${i===1?'#111315':o}"/></g>`).join("")}
       <circle cx="200" cy="50" r="26" fill="none" stroke="${o}" opacity=".4"/>`),
     wave: wrap(`
       <path d="M0 110 ${Array.from({length:32},(_,i)=>`L${i*10+10} ${(110-Math.sin(i*.7)*18-(i>22?(i-22)*5:0)).toFixed(1)}`).join(" ")}" fill="none" stroke="${o}" stroke-width="2"/>
@@ -292,8 +292,8 @@ window.PROJECT_ART = (function () {
       <path d="M48 104 L76 88 L104 98 L132 70 L160 80 L188 54 L216 64 L244 38" fill="none" stroke="${o}" stroke-width="2"/>
       <circle cx="244" cy="38" r="5" fill="${o}"/><line x1="30" y1="150" x2="290" y2="150" stroke="${iv}" opacity=".4"/>`),
     docs: wrap(`
-      ${[0,1,2].map(i=>`<g transform="translate(${40+i*16},${36+i*10})"><rect width="70" height="92" rx="3" fill="#1E0E09" stroke="${i===2?o:r}"/><path d="M10 18h50M10 30h50M10 42h34" stroke="${iv}" opacity=".35"/></g>`).join("")}
+      ${[0,1,2].map(i=>`<g transform="translate(${40+i*16},${36+i*10})"><rect width="70" height="92" rx="3" fill="#1B1E22" stroke="${i===2?o:r}"/><path d="M10 18h50M10 30h50M10 42h34" stroke="${iv}" opacity=".35"/></g>`).join("")}
       <path d="M150 100 H190" stroke="${o}" stroke-width="1.5"/><path d="M184 94 L190 100 L184 106" stroke="${o}" fill="none" stroke-width="1.5"/>
-      ${["Maths","Physics","Biology"].map((t,i)=>`<g transform="translate(205,${60+i*32})"><rect width="82" height="22" fill="${i===0?o:'none'}" stroke="${o}"/><text x="10" y="15" font-size="11" font-family="Inter, sans-serif" fill="${i===0?'#0D0908':iv}">${t}</text></g>`).join("")}`)
+      ${["Maths","Physics","Biology"].map((t,i)=>`<g transform="translate(205,${60+i*32})"><rect width="82" height="22" fill="${i===0?o:'none'}" stroke="${o}"/><text x="10" y="15" font-size="11" font-family="Inter, sans-serif" fill="${i===0?'#111315':iv}">${t}</text></g>`).join("")}`)
   };
 })();
