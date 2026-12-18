@@ -6,30 +6,37 @@
 <style>
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 8.9pt/1.3 "Segoe UI", "Inter", Arial, sans-serif; color: #1d1d1f; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .page { width: 210mm; height: 297mm; overflow: hidden; padding: 9mm 12mm 7mm; position: relative; }
+  body { margin: 0; font: 9.6pt/1.38 "Segoe UI", "Inter", Arial, sans-serif; color: #1d1d1f; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; overflow: hidden; padding: 11mm 14mm 9mm; position: relative; page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
   .page::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: linear-gradient(90deg, #4B5563, #D1D5DB 35%, #9CA3AF 60%, #F5F7FA 80%, #4B5563); }
-  header { text-align: center; margin-bottom: 7px; }
-  h1 { margin: 0; font: 700 22pt/1.1 Georgia, "Times New Roman", serif; letter-spacing: .02em; color: #111315; }
+  header { text-align: center; margin-bottom: 8px; }
+  h1 { margin: 0; font: 700 24pt/1.1 Georgia, "Times New Roman", serif; letter-spacing: .04em; color: #111315; }
   h1 span { color: #626B76; }
-  .title { margin-top: 3px; font-size: 10.5pt; font-weight: 600; color: #374151; }
-  .contact { margin-top: 4px; font-size: 8.8pt; color: #444; }
+  .title { margin-top: 4px; font-size: 11pt; font-weight: 600; color: #374151; }
+  .contact { margin-top: 4px; font-size: 9pt; line-height: 1.5; color: #444; }
   .contact a { color: #444; text-decoration: none; }
   .contact .sep { color: #9CA3AF; margin: 0 6px; }
-  h2 { margin: 7px 0 3px; padding-bottom: 2px; font-size: 10pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #374151; border-bottom: 1.2px solid #D1D5DB; }
+  h2 { margin: 10px 0 5px; padding-bottom: 2px; font-size: 10.5pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #374151; border-bottom: 1.2px solid #D1D5DB; }
+  .page > h2:first-child { margin-top: 0; }
   p { margin: 0; }
-  ul { margin: 2px 0 0; padding-left: 14px; }
-  li { margin: .5px 0; }
+  .summary { text-align: justify; }
+  ul { margin: 2px 0 0; padding-left: 15px; }
+  li { margin: 1.5px 0; }
   li::marker { color: #6B7280; }
-  .skills { display: grid; grid-template-columns: 118px 1fr; gap: 1.5px 10px; }
+  .skills { display: grid; grid-template-columns: 150px 1fr; gap: 4px 12px; }
   .skills b { font-weight: 600; color: #111315; }
-  .job, .proj { margin-top: 3px; }
-  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-  .row b { font-size: 10pt; color: #111315; }
-  .row .when { font-size: 8.8pt; color: #555; white-space: nowrap; }
-  .stack { font-size: 8.6pt; font-style: italic; color: #4B5563; }
-  .tag { font-size: 8.4pt; color: #4B5563; font-weight: 600; }
-  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .job, .proj { margin-top: 6px; }
+  .job:first-of-type, .proj:first-of-type { margin-top: 0; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .row b { font-size: 10.2pt; color: #111315; flex: none; }
+  .row .when { font-size: 9pt; color: #555; white-space: nowrap; }
+  .meta { font-size: 8.8pt; color: #4B5563; text-align: right; }
+  .meta i { font-style: italic; }
+  .meta a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+  .tag { font-weight: 700; color: #374151; }
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; margin-top: 6px; }
+  .twocol .proj { margin-top: 0; }
 
   /* ---------- Dark theme: matches the portfolio site ---------- */
   html.dark, html.dark body { background: #111315; }
@@ -40,17 +47,15 @@
       radial-gradient(80% 30% at 100% 100%, rgba(156, 163, 175, .12), transparent 70%),
       #111315;
   }
-  .dark h1 { color: #FFFFFF; font-family: "Anton", Impact, "Arial Narrow", sans-serif; font-weight: 400; font-size: 25pt; line-height: 1; letter-spacing: .03em; }
-  .dark header { margin-bottom: 4px; }
+  .dark h1 { color: #FFFFFF; font-family: "Anton", Impact, "Arial Narrow", sans-serif; font-weight: 400; font-size: 28pt; line-height: 1; letter-spacing: .04em; }
   .dark h1 span { color: #C9CED6; }
   .dark .title { color: #E5E7EB; }
   .dark .contact, .dark .contact a { color: #AEB4BE; }
-  .dark .contact .sep { color: #9CA3AF; }
+  .dark .contact .sep { color: #6B7280; }
   .dark h2 { color: #F5F7FA; border-bottom-color: rgba(209, 213, 219, .35); }
   .dark b, .dark .skills b, .dark .row b { color: #FFFFFF; }
-  .dark .row .when { color: #9CA3AF; }
-  .dark .stack { color: #9CA3AF; }
-  .dark .tag { color: #D1D5DB; }
+  .dark .row .when, .dark .meta { color: #9CA3AF; }
+  .dark .tag, .dark .meta a { color: #E5E7EB; }
   .dark li::marker { color: #D1D5DB; }
   .dark .skills span { color: #D1D5DB; }
 
@@ -68,10 +73,11 @@
 </script>
 </head>
 <body>
+<!-- ================= Page 1 ================= -->
 <div class="page">
   <header>
     <h1>HARSHITA <span>SHARMA</span></h1>
-    <p class="title">AI/ML Engineer · LLM Applications, RAG &amp; AI Automation</p>
+    <p class="title">AI Automation Engineer · Workflow Automation, APIs &amp; LLM Agents</p>
     <p class="contact">
       Jaipur, Rajasthan, India<span class="sep">|</span>+91 89498 25682<span class="sep">|</span><a href="mailto:harshita2012sharma@gmail.com">harshita2012sharma@gmail.com</a><br />
       <a href="https://www.linkedin.com/in/harshita-sharma20">linkedin.com/in/harshita-sharma20</a><span class="sep">|</span><a href="https://github.com/harshita2012sharma-max">github.com/harshita2012sharma-max</a><span class="sep">|</span><a href="https://harshita-sharma-ai.vercel.app">harshita-sharma-ai.vercel.app</a>
@@ -79,21 +85,21 @@
   </header>
 
   <h2>Professional Summary</h2>
-  <p>AI/ML Engineer specialising in <b>LLM applications, Retrieval-Augmented Generation (RAG) and production AI automation</b>. Builds complete systems end to end, from document ingestion, vector search and prompt design to FastAPI/Flask backends, scheduled pipelines and CI/CD. Currently shipping LLM-driven workflows at Qubitron Labs; previously built AI automation and ML solutions at Dotsquares. B.Sc. Mathematics graduate who owns projects from design to deployment.</p>
+  <p class="summary"><b>AI Automation Engineer</b> who builds and runs production workflows that connect APIs, data and LLMs end to end. Hands-on with n8n, Python, JavaScript, REST APIs, webhooks and JSON: reads API docs, wires systems together and keeps scheduled pipelines running reliably with retries, logging and failure alerts. Has shipped <b>daily lead-data pipelines</b> (API pulls, validation, de-duplication into MySQL, automated email alerts), multi-platform ad API integrations, bulk personalised email campaigns with quotas and tracking, and Playwright browser automations. Builds <b>AI agents and prompt-driven workflows</b> with LLM APIs, validating outputs before they go live. Currently automating marketing operations at Qubitron Labs; previously delivered client automations and ML solutions at Glitz Technology. Comfortable owning live systems independently, working with SQL, CSV and Google Sheets data, and communicating clearly with stakeholders.</p>
 
   <h2>Technical Skills</h2>
   <div class="skills">
-    <b>GenAI, LLMs &amp; RAG</b><span>LangChain, RAG pipelines, Embeddings (BGE-M3), pgvector, ChromaDB, Hybrid Search, Reranking, Prompt Engineering, Tool Calling, Structured Outputs, AI Agents, LiteLLM, Hugging Face, Ollama, Groq / Gemini / OpenAI / Claude APIs, LLM Evaluation</span>
-    <b>Machine Learning</b><span>Scikit-learn, XGBoost, Random Forest, Bagging, Feature Engineering, Cross-Validation, Hyperparameter Tuning, Precision / Recall / F1, Error Analysis</span>
-    <b>Deep Learning &amp; CV</b><span>PyTorch, TensorFlow / Keras, CNNs, Transformers, NLP, OpenCV, OCR (Tesseract), Reinforcement Learning (Stable-Baselines3, Gymnasium)</span>
-    <b>Backend &amp; Data</b><span>Python, SQL, FastAPI, Flask, REST APIs, SQLAlchemy, Alembic, Celery, Redis, APScheduler, PostgreSQL, MySQL, Pandas, NumPy</span>
-    <b>MLOps &amp; DevOps</b><span>Docker, GitHub Actions (CI/CD, cron), AWS (EC2, ECR), Pytest, Git / GitHub, PyPI Packaging, Hugging Face Spaces</span>
-    <b>Automation</b><span>n8n, Playwright, Google APIs (Places, Gmail, Drive, YouTube), Google / Meta / Bing Ads APIs, Telegram API, Streamlit</span>
+    <b>GenAI, LLMs &amp; RAG</b><span>LangChain, RAG Pipelines, Embeddings (BGE-M3), pgvector, ChromaDB, Hybrid Search, Reranking, Prompt Engineering, Tool Calling, Structured Outputs, AI Agents, LiteLLM, Hugging Face, Ollama, LLM Evaluation</span>
+    <b>Machine Learning &amp; Deep Learning</b><span>Scikit-learn, XGBoost, Random Forest, Bagging, Feature Engineering, Cross-Validation, Hyperparameter Tuning, PyTorch, TensorFlow/Keras, CNNs, Transformers, NLP, OpenCV, OCR, Reinforcement Learning</span>
+    <b>Backend &amp; Databases</b><span>Python, JavaScript, SQL, FastAPI, Flask, REST APIs, Webhooks, SQLAlchemy, Alembic, Celery, Redis, PostgreSQL, MySQL, AsyncIO, Concurrent Programming, Database Transactions, Query Optimization</span>
+    <b>Automation &amp; Integrations</b><span>n8n, Playwright, Google APIs, Workflow Automation, API Authentication, OAuth 2.0, Event-Driven Architecture, API Rate Limiting, Pagination, JSON Processing</span>
+    <b>Distributed Systems &amp; Reliability</b><span>Message Queues, Asynchronous Processing, Idempotency, Retry Mechanisms, Exponential Backoff, Fault Tolerance, Structured Logging, Observability, Performance Monitoring</span>
+    <b>MLOps &amp; DevOps</b><span>Docker, GitHub Actions (CI/CD), Pytest, Git/GitHub, Hugging Face Spaces</span>
   </div>
 
   <h2>Professional Experience</h2>
   <div class="job">
-    <div class="row"><b>AI/ML Engineer — Qubitron Labs</b><span class="when">Jaipur, India · Present</span></div>
+    <div class="row"><b>AI/ML Engineer — Qubitron Labs</b><span class="when">Jaipur, India · Feb 2026 – Present</span></div>
     <ul>
       <li>Build LLM-powered automation workflows with Python, n8n and LLM APIs; iterate on prompts and validate outputs for accuracy and formatting before release.</li>
       <li>Automated multi-platform marketing campaign uploads by integrating third-party ad APIs, removing manual data entry and shortening campaign turnaround.</li>
@@ -101,56 +107,70 @@
     </ul>
   </div>
   <div class="job">
-    <div class="row"><b>AI Automation &amp; ML Engineer — Dotsquares</b><span class="when">Jaipur, India · 2025</span></div>
+    <div class="row"><b>AI Automation &amp; ML Engineer — Glitz Technology Pvt. Ltd.</b><span class="when">Jaipur, India · Apr 2025 – Jan 2026</span></div>
     <ul>
       <li>Built Python automations that replaced repetitive manual work for client teams: bulk personalised email campaigns, scheduled data extraction and auto-generated reports.</li>
       <li>Developed and deployed ML models (classification, forecasting, NLP) with Scikit-learn and served them as FastAPI / Flask REST APIs.</li>
       <li>Built OCR + OpenCV pipelines that turn scanned documents into clean, structured data, using confusion-matrix error analysis to keep accuracy honest.</li>
       <li>Integrated LLM APIs into business workflows, from prompt design and output validation to production hand-off.</li>
+      <li>Developed web-based applications and automation dashboards that streamline business operations.</li>
     </ul>
   </div>
+</div>
 
+<!-- ================= Page 2 ================= -->
+<div class="page">
   <h2>Projects</h2>
   <div class="proj">
-    <div class="row"><b>Bulk Personalised Mail Sender</b><span class="stack">Python, Gmail API, LLM APIs</span></div>
-    <ul>
-      <li>Multi-user mail-merge with AI-assisted {variable} templates, per-user daily quotas (0–500), randomised send times and a live sent / seen / replied dashboard.</li>
-    </ul>
-  </div>
-  <div class="proj">
-    <div class="row"><b>Touchstone — Hindi &amp; Hinglish LLM Evaluation</b><span class="tag">Open source · PyPI · HF Spaces</span></div>
-    <ul>
-      <li>Toolkit that tests how well any AI model understands Hindi and Hinglish: 11 tasks, 350 questions, one command; scores final answers and reasoning separately and saves every prompt and reply.</li>
-    </ul>
-  </div>
-  <div class="proj">
-    <div class="row"><b>SciNote — AI Science Notebook</b><span class="stack">Python, RAG, Vector Search, LLM APIs, Embeddings</span></div>
-    <ul>
-      <li>Answers Class 6–10 science questions from NCERT and reference books in English or Hindi, with chapter-level citations and class-wise filtering so answers match the student's level.</li>
-    </ul>
-  </div>
-  <div class="proj">
-    <div class="row"><b>Google Maps New Business Detector</b><span class="stack">Python, Google Places API, ValueSERP, MySQL, GitHub Actions</span></div>
-    <ul>
-      <li>Daily lead pipeline on GitHub Actions that finds newly listed businesses, validates and de-duplicates them into MySQL and sends an automatic Gmail alert to the sales team.</li>
-    </ul>
-  </div>
-  <div class="proj">
-    <div class="row"><b>Doc2Bot — No-code RAG Chatbot Platform</b><span class="stack">FastAPI, PostgreSQL + pgvector, Celery, Redis, MinIO/S3, LiteLLM, BGE-M3, Next.js</span></div>
-    <ul>
-      <li>Businesses upload documents and get a branded, embeddable chatbot: multi-tenant workspaces, background ingestion into pgvector, hybrid search with reranking, streamed answers with page-level citations and AutoRAG self-tuning.</li>
-    </ul>
-  </div>
-  <div class="proj">
-    <div class="row"><b>AdPulse — AI Marketing Campaign Automation</b><span class="stack">Python, Flask, MySQL, APScheduler, Groq API, Ads APIs</span></div>
+    <div class="row"><b>AdPulse — AI Marketing Campaign Automation</b><span class="meta"><span class="tag">Client</span> · <i>Python, Flask, MySQL, APScheduler, Groq API, Ads APIs</i></span></div>
     <ul>
       <li>Generates ad content with an LLM and publishes to Google, Meta and Bing Ads through a pluggable adapter layer, with budget rules, scheduled sync, PDF reports, anomaly detection and ROI prediction.</li>
+    </ul>
+  </div>
+  <div class="twocol">
+    <div class="proj">
+      <div class="row"><b>Bulk Personalised Mail Sender</b><span class="meta"><span class="tag">Client</span></span></div>
+      <ul>
+        <li>Multi-user mail-merge with AI-assisted templates, per-user daily quotas (0–500), randomised send times and a live sent / seen / replied dashboard (Python, Gmail API).</li>
+      </ul>
+    </div>
+    <div class="proj">
+      <div class="row"><b>AI Content Pipeline</b></div>
+      <ul>
+        <li>Daily, hands-free YouTube Shorts pipeline: Groq-written script, gTTS voiceover, MoviePy render, Drive backup and automatic YouTube upload.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="proj">
+    <div class="row"><b>Google Maps New Business Detector</b><span class="meta"><span class="tag">Client</span></span></div>
+    <ul>
+      <li>Daily lead pipeline on GitHub Actions: Places API + ValueSERP, validation and de-duplication into MySQL, automatic Gmail alerts.</li>
+    </ul>
+  </div>
+  <div class="proj">
+    <div class="row"><b>Doc2Bot — No-code RAG Chatbot Platform</b><span class="meta" style="font-size:8.1pt;white-space:nowrap"><i>FastAPI, PostgreSQL + pgvector, Celery, Redis, MinIO/S3, LiteLLM, BGE-M3, Next.js</i></span></div>
+    <ul>
+      <li>Businesses upload documents and get a branded chatbot embeddable with one line of script; multi-tenant workspaces, per-bot API keys, strict data isolation.</li>
+      <li>RAG pipeline: background ingestion (chunking, BGE-M3 embeddings in pgvector), hybrid search with reranking, streamed answers with page-level citations, AutoRAG self-tuning of chunk size and top-k.</li>
+    </ul>
+  </div>
+  <div class="proj">
+    <div class="row"><b>SciNote — AI Science Tutor for Indian Students (Classes 6–10)</b><span class="meta"><a href="https://sci-note.vercel.app">sci-note.vercel.app</a></span></div>
+    <ul>
+      <li>Trilingual RAG tutor (English, Hindi, Hinglish) over 63 NCERT chapters (2,971 chunks) that adapts explanation depth to the student's class; built with FastAPI, React, Supabase and OpenRouter.</li>
+      <li>Answers carry NCERT chapter and page citations, with zero invented sources for out-of-book questions; streamed responses, multi-provider model fallback and a 76-item evaluation harness.</li>
+    </ul>
+  </div>
+  <div class="proj">
+    <div class="row"><b>Touchstone — Hindi &amp; Hinglish LLM Evaluation</b><span class="meta"><span class="tag">Open source · PyPI</span> · <a href="https://huggingface.co/spaces/20HARSHITA/touchstone">huggingface.co/spaces/20HARSHITA/touchstone</a></span></div>
+    <ul>
+      <li>Toolkit that tests how well any AI model understands Hindi and Hinglish: 11 tasks, 350 questions, one command; scores final answers and reasoning separately and saves every prompt and reply.</li>
     </ul>
   </div>
 
   <h2>Education</h2>
   <div class="row"><b>B.Sc. Mathematics — S.S. Jain Subodh Mahila Mahavidyalaya, Jaipur</b><span class="when">2022 – 2025</span></div>
-  <p>Coursework: Linear Algebra, Probability &amp; Statistics, Calculus · Class XII (2022), Choudhary Public School</p>
+  <p>Coursework: Linear Algebra, Probability &amp; Statistics, Calculus · Class XII (2022), Choudhary Public School: Mathematics 99/100</p>
 </div>
 </body>
 </html>
